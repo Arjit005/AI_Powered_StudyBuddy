@@ -46,14 +46,26 @@ class RAGService:
         text = ""
         lower_name = filename.lower()
         if lower_name.endswith(".pdf") or source_type == "pdf":
-            # Try PyMuPDF first
+            # Try PyMuPDF first (with explicit close & page cap to prevent OOM on 512MB containers)
             if fitz:
+                doc = None
                 try:
                     doc = fitz.open(stream=file_bytes, filetype="pdf")
-                    for page in doc:
-                        text += page.get_text() + "\n"
+                    max_pages = min(len(doc), 150)
+                    parts = []
+                    for page_idx in range(max_pages):
+                        parts.append(doc[page_idx].get_text())
+                    text = "\n".join(parts)
                 except Exception as e:
                     print(f"PyMuPDF extraction error: {e}")
+                finally:
+                    if doc is not None:
+                        try:
+                            doc.close()
+                        except Exception:
+                            pass
+                    import gc
+                    gc.collect()
 
             # Fallback to pdfplumber if text is empty and pdfplumber exists
             if not text.strip() and pdfplumber:

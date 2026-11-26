@@ -793,6 +793,29 @@ def delete_conversation(
 # ============================================================================
 VALID_ARTIFACT_KINDS = {'mindmap', 'canvas', 'flashcards', 'quiz', 'summary', 'chat_draft'}
 
+def _compress_artifact_payload(payload_str: str) -> str:
+    """Compress JSON payload with zlib+base64 to reduce PostgreSQL TEXT bloat."""
+    import zlib
+    import base64
+    compressed = zlib.compress(payload_str.encode("utf-8"), level=6)
+    return "zlib:" + base64.b64encode(compressed).decode("ascii")
+
+
+def _decompress_artifact_payload(stored: str) -> dict:
+    """Transparently decode zlib-compressed or plain JSON artifact payloads."""
+    if not stored:
+        return {}
+    try:
+        if stored.startswith("zlib:"):
+            import zlib
+            import base64
+            raw = base64.b64decode(stored[5:].encode("ascii"))
+            return json.loads(zlib.decompress(raw).decode("utf-8"))
+        return json.loads(stored)
+    except Exception:
+        return {}
+
+
 @app.get("/api/sessions/{session_id}/artifacts", response_model=List[ArtifactResponse], tags=["Artifacts"])
 def list_session_artifacts(
     session_id: int,
@@ -814,10 +837,7 @@ def list_session_artifacts(
 
     results = []
     for art in artifacts:
-        try:
-            payload = json.loads(art.payload)
-        except Exception:
-            payload = {}
+        payload = _decompress_artifact_payload(art.payload)
         results.append({
             "kind": art.kind,
             "payload": payload,
@@ -853,10 +873,7 @@ def get_session_artifact(
     if not art:
         raise HTTPException(status_code=404, detail="Artifact not found.")
 
-    try:
-        payload = json.loads(art.payload)
-    except Exception:
-        payload = {}
+    payload = _decompress_artifact_payload(art.payload)
 
     return {
         "payload": payload,
@@ -898,10 +915,7 @@ def put_session_artifact(
     if art:
         # Optimistic concurrency check: revision must match
         if art.revision != req.revision:
-            try:
-                server_payload = json.loads(art.payload)
-            except Exception:
-                server_payload = {}
+            server_payload = _decompress_artifact_payload(art.payload)
             return JSONResponse(
                 status_code=409,
                 content={
@@ -911,7 +925,7 @@ def put_session_artifact(
                 }
             )
 
-        art.payload = payload_str
+        art.payload = _compress_artifact_payload(payload_str)
         art.schema_version = req.schema_version
         art.revision = art.revision + 1
         db.commit()
@@ -939,7 +953,7 @@ def put_session_artifact(
             session_id=session_id,
             user_id=current_user.id,
             kind=kind,
-            payload=payload_str,
+            payload=_compress_artifact_payload(payload_str),
             schema_version=req.schema_version,
             revision=1
         )
@@ -1230,9 +1244,8 @@ async def chat_with_ai_stream(
 
     conv_id = conv.id
 
-    # Check RAG sources
-    sources_query = db.query(models.Source).filter(models.Source.user_id == user_id)
-    has_sources = sources_query.count() > 0
+    # Check RAG sources (fast existence check instead of COUNT(*))
+    has_sources = db.query(models.Source.id).filter(models.Source.user_id == user_id).first() is not None
 
     sources_context_block = ""
     citations_list = []
@@ -1260,8 +1273,14 @@ async def chat_with_ai_stream(
             return StreamingResponse(no_source_stream(), media_type="text/event-stream")
 
     # Retrieve Tier-1 (Short-Term Working Buffer) & Tier-2 (Episodic Long-Term Summary)
-    all_messages_query = db.query(models.ChatHistory).filter(models.ChatHistory.conversation_id == conv_id).order_by(models.ChatHistory.id.asc()).all()
-    recent_chats = all_messages_query[-8:] if all_messages_query else []
+    recent_chats_desc = (
+        db.query(models.ChatHistory)
+        .filter(models.ChatHistory.conversation_id == conv_id)
+        .order_by(models.ChatHistory.id.desc())
+        .limit(8)
+        .all()
+    )
+    recent_chats = list(reversed(recent_chats_desc))
     chat_history_buffer = [{"role": c.role, "content": c.content} for c in recent_chats]
 
     # Persist user question immediately so it is recorded even on client disconnection

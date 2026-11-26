@@ -2,7 +2,10 @@ import os
 import time
 import math
 import random
-from typing import List, Optional
+import hashlib
+import threading
+from collections import OrderedDict
+from typing import List, Optional, Tuple
 import warnings
 warnings.filterwarnings("ignore", category=FutureWarning)
 import google.generativeai as genai
@@ -29,8 +32,12 @@ class EmbeddingService:
     MAX_RETRIES = 3
     RETRY_BASE_DELAY = 1.0  # seconds
     VALID_TASK_TYPES = {"retrieval_query", "retrieval_document"}
+    CACHE_MAX_SIZE = 512
+    CACHE_TTL_SECONDS = 3600
 
     _configured = False
+    _cache_lock = threading.Lock()
+    _embed_cache: "OrderedDict[str, Tuple[float, List[float]]]" = OrderedDict()
 
     @classmethod
     def _ensure_configured(cls):
@@ -70,13 +77,25 @@ class EmbeddingService:
         cls._validate_task_type(task_type)
         cls._ensure_configured()
 
+        normalized_text = text.strip()
+        cache_key = hashlib.sha256(f"{task_type}:{normalized_text}".encode("utf-8")).hexdigest()
+        now = time.time()
+        with cls._cache_lock:
+            cached = cls._embed_cache.get(cache_key)
+            if cached is not None:
+                cached_at, cached_vec = cached
+                if now - cached_at < cls.CACHE_TTL_SECONDS:
+                    cls._embed_cache.move_to_end(cache_key)
+                    return list(cached_vec)
+                del cls._embed_cache[cache_key]
+
         max_attempts = _retry_count if _retry_count is not None else cls.MAX_RETRIES
         last_error = None
         for attempt in range(max_attempts):
             try:
                 kwargs = {
                     "model": cls.MODEL_NAME,
-                    "content": text.strip(),
+                    "content": normalized_text,
                     "output_dimensionality": cls.TARGET_DIMENSION,
                     "task_type": task_type,
                 }
@@ -89,7 +108,13 @@ class EmbeddingService:
                         f"Dimension mismatch: expected {cls.TARGET_DIMENSION}, got {len(vec)}"
                     )
 
-                return cls._l2_normalize(vec)
+                normalized_vec = cls._l2_normalize(vec)
+                with cls._cache_lock:
+                    cls._embed_cache[cache_key] = (time.time(), normalized_vec)
+                    cls._embed_cache.move_to_end(cache_key)
+                    while len(cls._embed_cache) > cls.CACHE_MAX_SIZE:
+                        cls._embed_cache.popitem(last=False)
+                return list(normalized_vec)
 
             except Exception as e:
                 last_error = e
