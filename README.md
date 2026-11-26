@@ -1,4 +1,4 @@
-# 🎓 AI Study Buddy (NotebookLM RAG & MCP Edition)
+# 🎓 AI Study Buddy (RAG & MCP Edition)
 > **Your Intelligent, Model Context Protocol (MCP) Powered Learning Companion, Document Grounded RAG Research Hub & Visual Architecture Studio.**
 > *A full-stack, enterprise-grade learning platform featuring Grounded RAG with NotebookLM-style citations, Tiered Hybrid Memory Architecture, interactive Canvas Whiteboard modeling with Excalidraw export, high-fidelity Mermaid vector diagrams, spaced repetition, audio synthesis, and an enterprise safety suite.*
 
