@@ -49,6 +49,10 @@ class ChatHistory(Base):
     conversation = relationship("Conversation", back_populates="messages")
     source_links = relationship("MessageSourceLink", back_populates="message", cascade="all, delete-orphan")
 
+    __table_args__ = (
+        Index("ix_chat_history_conv_id", "conversation_id", "id"),
+    )
+
 class Quiz(Base):
     __tablename__ = "quizzes"
 
@@ -71,6 +75,10 @@ class StudySession(Base):
     created_at = Column(DateTime(timezone=True), server_default=func.now())
 
     user = relationship("User", back_populates="study_sessions")
+
+    __table_args__ = (
+        Index("ix_study_sessions_user_created", "user_id", "created_at"),
+    )
 
 class SavedStudyMaterial(Base):
     __tablename__ = "saved_study_materials"
