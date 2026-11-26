@@ -238,6 +238,25 @@ class RateLimiter:
         current_time = time.time()
 
         if self.shared:
+            try:
+                from .redis_client import redis_client
+                if redis_client.enabled:
+                    client_key = self._shared_client_key(client_ip)
+                    bucket = int(current_time // window_seconds)
+                    rkey = f"rl:{category}:{client_key}:{bucket}"
+                    count = redis_client.incr_with_ttl(rkey, window_seconds + 5)
+                    if count is not None:
+                        if count > max_requests:
+                            raise HTTPException(
+                                status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+                                detail="Rate limit exceeded. Please wait before retrying.",
+                                headers={"Retry-After": str(window_seconds)},
+                            )
+                        return
+            except HTTPException:
+                raise
+            except Exception:
+                pass
             self._check_shared_rate_limit(client_ip, category, max_requests, window_seconds, current_time)
             return
 

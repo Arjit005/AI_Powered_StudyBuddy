@@ -89,6 +89,19 @@ class EmbeddingService:
                     return list(cached_vec)
                 del cls._embed_cache[cache_key]
 
+        # L2 Cache: Upstash Redis (cross-worker shared embedding cache)
+        try:
+            from backend.redis_client import redis_client
+            if redis_client.enabled:
+                redis_vec = redis_client.get_json(f"emb:{cache_key}")
+                if isinstance(redis_vec, list) and len(redis_vec) == cls.TARGET_DIMENSION:
+                    with cls._cache_lock:
+                        cls._embed_cache[cache_key] = (now, redis_vec)
+                        cls._embed_cache.move_to_end(cache_key)
+                    return list(redis_vec)
+        except Exception:
+            pass
+
         max_attempts = _retry_count if _retry_count is not None else cls.MAX_RETRIES
         last_error = None
         for attempt in range(max_attempts):
@@ -114,6 +127,12 @@ class EmbeddingService:
                     cls._embed_cache.move_to_end(cache_key)
                     while len(cls._embed_cache) > cls.CACHE_MAX_SIZE:
                         cls._embed_cache.popitem(last=False)
+                try:
+                    from backend.redis_client import redis_client
+                    if redis_client.enabled:
+                        redis_client.set_json(f"emb:{cache_key}", normalized_vec, ttl_seconds=86400)
+                except Exception:
+                    pass
                 return list(normalized_vec)
 
             except Exception as e:
