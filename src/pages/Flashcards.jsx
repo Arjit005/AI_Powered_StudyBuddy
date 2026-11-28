@@ -7,7 +7,6 @@ import {
   ChevronLeft, 
   ChevronRight, 
   Sparkles, 
-  BookOpen, 
   Save, 
   Check, 
   Flame 
@@ -323,7 +322,7 @@ const Flashcards = () => {
                     <button
                         onClick={generateFlashcards}
                         disabled={loading || !topic.trim()}
-                        className="px-6 py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 hover:brightness-110 active:scale-95 transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)] disabled:opacity-40 flex items-center gap-2"
+                        className="sb-cta-btn px-6 py-3 rounded-xl font-semibold text-sm disabled:opacity-70 flex items-center gap-2"
                     >
                         {loading ? (
                             <div className="w-4 h-4 border-2 border-slate-950 border-t-transparent rounded-full animate-spin" />
@@ -335,12 +334,12 @@ const Flashcards = () => {
                 </div>
 
                 {/* Spaced Repetition Stats Bar */}
-                <div className="max-w-xl mx-auto mb-4 flex items-center justify-between px-3 text-xs font-mono text-slate-400">
+                <div className="max-w-xl mx-auto mb-4 flex flex-wrap items-center justify-between gap-3 px-3 text-sm" style={{ color: 'var(--sb-text-secondary)' }}>
                     <div className="flex items-center gap-2">
                         <Flame className="w-4 h-4 text-emerald-400" />
                         <span>Mastered: <b className="text-emerald-400">{masteredCount}</b> / {cards.length} ({cards.length > 0 ? Math.round((masteredCount / cards.length) * 100) : 0}% Progress)</span>
                     </div>
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 text-xs sm:text-sm">
                         <span className="text-rose-400">🔴 Hard (1)</span>
                         <span className="text-amber-400">🟡 Good (2)</span>
                         <span className="text-emerald-400">🟢 Mastered (3)</span>
@@ -385,7 +384,7 @@ const Flashcards = () => {
 
                     {/* Active Recall Self-Rating Buttons with Spring Physics */}
                     {!isFlipped && (
-                        <div className="text-[11px] font-mono text-center mt-3 animate-pulse" style={{ color: 'var(--sb-muted)' }}>
+                        <div className="text-sm text-center mt-4" style={{ color: 'var(--sb-muted)' }}>
                             Click or press Space to flip card & reveal answer
                         </div>
                     )}

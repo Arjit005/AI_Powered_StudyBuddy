@@ -253,23 +253,23 @@ const Voice = () => {
     };
 
     return (
-        <div className="py-12 min-h-screen transition-colors duration-300" style={{ backgroundColor: 'var(--sb-bg)', color: 'var(--sb-text)' }}>
+        <div className="py-10 sm:py-14 min-h-screen transition-colors duration-300 study-page-enter" style={{ backgroundColor: 'var(--sb-bg)', color: 'var(--sb-text)' }}>
             <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Header */}
                 <div className="text-center mb-10">
-                    <div className="inline-flex items-center justify-center w-16 h-16 rounded-3xl border mb-4 shadow-xl float-slow"
+                    <div className={`inline-flex items-center justify-center w-16 h-16 rounded-3xl border mb-4 transition-all duration-500 ${isListening ? 'voice-listening' : ''}`}
                         style={{
                             backgroundColor: 'var(--sb-control)',
                             borderColor: 'var(--sb-border-strong)',
                             color: 'var(--sb-indigo)',
                         }}
                     >
-                        <Headphones className="w-8 h-8 text-indigo-500 animate-pulse" />
+                        <Headphones className="w-8 h-8" />
                     </div>
                     <h1 className="text-3xl sm:text-5xl font-extrabold font-display tracking-tight mb-3" style={{ color: 'var(--sb-text)' }}>
                         Voice Study & Recitation Room
                     </h1>
-                    <p className="text-sm sm:text-base max-w-xl mx-auto leading-relaxed" style={{ color: 'var(--sb-muted)' }}>
+                    <p className="text-sm sm:text-base max-w-xl mx-auto leading-relaxed" style={{ color: 'var(--sb-text-secondary)' }}>
                         Speak naturally to discuss concepts, practice oral exam explanations, and listen to Socratic feedback.
                     </p>
                 </div>

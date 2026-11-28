@@ -161,32 +161,34 @@ const Sources = () => {
             {/* Header */}
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
                 <div>
-                    <h1 className="text-3xl font-extrabold bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent flex items-center gap-3">
-                        <BookOpen className="w-8 h-8 text-emerald-400" />
+                    <h1 className="text-3xl sm:text-4xl font-display font-bold tracking-tight flex items-center gap-3" style={{ color: 'var(--sb-text)' }}>
+                        <BookOpen className="w-8 h-8" style={{ color: 'var(--sb-emerald)' }} />
                         Study Sources & Reference Notes
                     </h1>
-                    <p className="text-slate-400 text-sm mt-1">
+                    <p className="text-sm sm:text-base mt-2 max-w-3xl leading-relaxed" style={{ color: 'var(--sb-text-secondary)' }}>
                         Upload PDFs, articles, and study notes. Your AI Tutor will answer questions directly from your materials with citations.
                     </p>
                 </div>
-                <div className="flex items-center gap-2 bg-slate-900/80 p-1.5 rounded-xl border border-emerald-500/20">
+                <div className="flex items-center gap-2 p-1.5 rounded-xl border" style={{ backgroundColor: 'var(--sb-surface-solid)', borderColor: 'var(--sb-border)' }}>
                     <button
                         onClick={() => setActiveTab('library')}
-                        className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
+                            className={`px-4 py-2.5 rounded-lg text-sm font-semibold transition-all ${
                             activeTab === 'library'
-                                ? 'bg-emerald-500 text-slate-950 shadow-[0_0_15px_rgba(16,185,129,0.3)]'
-                                : 'text-slate-400 hover:text-white'
+                                ? 'text-white shadow-sm'
+                                : ''
                         }`}
+                            style={{ backgroundColor: activeTab === 'library' ? 'var(--sb-emerald)' : 'transparent', color: activeTab === 'library' ? '#fff' : 'var(--sb-text-secondary)' }}
                     >
                         Study Materials ({sources.length})
                     </button>
                     <button
                         onClick={() => setActiveTab('upload')}
-                        className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 ${
+                            className={`px-4 py-2.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-1.5 ${
                             activeTab === 'upload'
-                                ? 'bg-emerald-500 text-slate-950 shadow-[0_0_15px_rgba(16,185,129,0.3)]'
-                                : 'text-slate-400 hover:text-white'
+                                ? 'text-white shadow-sm'
+                                : ''
                         }`}
+                            style={{ backgroundColor: activeTab === 'upload' ? 'var(--sb-emerald)' : 'transparent', color: activeTab === 'upload' ? '#fff' : 'var(--sb-text-secondary)' }}
                     >
                         <Plus className="w-3.5 h-3.5" />
                         Add Source
@@ -207,9 +209,9 @@ const Sources = () => {
                     {loading ? (
                         <div className="text-center py-20 text-slate-500">Loading study materials...</div>
                     ) : sources.length === 0 ? (
-                        <div className="glass-panel p-12 text-center max-w-xl mx-auto border border-emerald-500/20 rounded-2xl">
-                            <FileText className="w-16 h-16 text-emerald-400/50 mx-auto mb-4 animate-pulse" />
-                            <h3 className="text-lg font-bold text-white mb-2">No Study Materials Added Yet</h3>
+                        <div className="page-surface p-8 sm:p-12 text-center max-w-xl mx-auto">
+                            <FileText className="w-14 h-14 mx-auto mb-4" style={{ color: 'var(--sb-emerald)' }} />
+                            <h3 className="text-xl font-bold mb-2" style={{ color: 'var(--sb-text)' }}>Your study space starts with a source</h3>
                             <p className="text-slate-400 text-sm mb-6">
                                 Upload a PDF lecture, paste notes, or add an article so your AI Tutor can answer directly from your materials.
                             </p>

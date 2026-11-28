@@ -134,16 +134,16 @@ export default function Hero({
                             style={{ color: 'var(--sb-text)' }}
                         >
                             <span className="block overflow-hidden">
-                                <span className="hero-line-inner block">Supercharge Your Mind</span>
+                                <span className="hero-line-inner block">Make learning</span>
                             </span>
                             <span className="block overflow-hidden">
                                 <span className="hero-line-inner block">
-                                    With <span className="hero-gradient-text">Interactive 3D</span>
+                                    feel <span className="hero-accent-text">intuitive</span>
                                 </span>
                             </span>
                             <span className="block overflow-hidden">
                                 <span className="hero-line-inner block">
-                                    AI Learning<span style={{ color: 'var(--sb-cyan)' }}>.</span>
+                                    with StudyBuddy<span style={{ color: 'var(--sb-gold)' }}>.</span>
                                 </span>
                             </span>
                         </h1>
@@ -152,7 +152,7 @@ export default function Hero({
                             className="hero-fade-up text-base sm:text-lg max-w-xl mb-6 leading-relaxed"
                             style={{ color: 'var(--sb-text-secondary)' }}
                         >
-                            Turn dense notes and lectures into active 3D flashcards, rapid quizzes, real-time voice discussions, and living visual maps — built for deep mastery.
+                            Bring your notes, questions, and ideas into one thoughtful study space. Build understanding with a grounded AI tutor, active recall, and visual maps.
                         </p>
 
                         {/* Active 3D Study Caption */}

@@ -16,7 +16,9 @@ import {
     Palette,
     Bookmark,
     Sun,
-    Moon
+    Moon,
+    Menu,
+    X,
 } from 'lucide-react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useTheme } from '../hooks/useTheme';
@@ -27,6 +29,7 @@ const Header = () => {
     const { theme, toggleTheme } = useTheme();
     const [user, setUser] = useState(null);
     const [openMenu, setOpenMenu] = useState(null);
+    const [mobileOpen, setMobileOpen] = useState(false);
     const openMenuRef = useRef(openMenu);
     const toolsOpen = openMenu?.name === 'tools' && openMenu.locationKey === location.key;
     const workspaceOpen = openMenu?.name === 'workspace' && openMenu.locationKey === location.key;
@@ -133,7 +136,7 @@ const Header = () => {
             }}
         >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex justify-between items-center h-16">
+                <div className="flex justify-between items-center min-h-16">
                     {/* Brand Logo */}
                     <div className="flex items-center gap-8">
                         <Link to="/" className="flex items-center gap-3 group focus-visible:ring-2 focus-visible:ring-emerald-500/70 rounded-xl p-1">
@@ -152,7 +155,7 @@ const Header = () => {
                         </Link>
 
                         {/* Navigation Links */}
-                        <nav className="hidden md:flex items-center gap-1.5 text-sm font-medium">
+                        <nav className="hidden lg:flex items-center gap-1.5 text-sm font-medium">
                             <Link
                                 to="/chat"
                                 className="flex items-center gap-2 px-3 py-1.5 rounded-xl transition-all relative border border-transparent hover:border-[var(--sb-border)]"
@@ -329,6 +332,16 @@ const Header = () => {
 
                     {/* Right Side: Quick Search, Dark/Light Mode, Profile / Auth */}
                     <div className="flex items-center gap-2.5">
+                        <button
+                            type="button"
+                            onClick={() => setMobileOpen(value => !value)}
+                            aria-label={mobileOpen ? 'Close navigation' : 'Open navigation'}
+                            aria-expanded={mobileOpen}
+                            className="lg:hidden w-10 h-10 inline-flex items-center justify-center rounded-xl border"
+                            style={{ borderColor: 'var(--sb-border)', color: 'var(--sb-text)' }}
+                        >
+                            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+                        </button>
                         {/* Theme Toggle Button */}
                         <button
                             onClick={toggleTheme}
@@ -412,6 +425,27 @@ const Header = () => {
                         )}
                     </div>
                 </div>
+                {mobileOpen && (
+                    <nav className="lg:hidden grid grid-cols-2 gap-2 pb-4" aria-label="Study navigation">
+                        {[
+                            { path: '/chat', label: 'AI Tutor' },
+                            ...studyTools.map(({ path, label }) => ({ path, label })),
+                            ...workspaceItems.map(({ path, label }) => ({ path, label })),
+                            { path: '/progress', label: 'Progress' },
+                        ].map(item => (
+                            <Link
+                                key={item.path}
+                                to={item.path}
+                                onClick={() => setMobileOpen(false)}
+                                className="rounded-xl px-3 py-2.5 text-sm font-medium"
+                                style={{
+                                    backgroundColor: location.pathname === item.path ? 'var(--sb-control-hover)' : 'var(--sb-control)',
+                                    color: 'var(--sb-text)',
+                                }}
+                            >{item.label}</Link>
+                        ))}
+                    </nav>
+                )}
             </div>
         </header>
     );

@@ -111,10 +111,13 @@ const Progress = () => {
         }
     }, [resetDialogOpen]);
 
-    const handleResetClick = async () => {
-        if (!window.confirm('Are you sure you want to reset your progress? This action cannot be undone.')) {
-            return;
-        }
+    const handleResetClick = () => {
+        setResetDialogOpen(true);
+    };
+
+    const handleConfirmReset = async () => {
+        if (resetConfirmationText.trim().toUpperCase() !== 'RESET' || isResetting) return;
+        setResetDialogOpen(false);
         setIsResetting(true);
         resetInProgressRef.current = true;
         const thisResetGen = ++progressRequestGenRef.current;
@@ -249,7 +252,7 @@ const Progress = () => {
 
                     <div className="glass-panel p-6 rounded-3xl relative overflow-hidden border card-motion-3d">
                         <div className="flex items-center justify-between mb-3">
-                            <span className="text-xs font-mono uppercase tracking-wider font-bold" style={{ color: 'var(--sb-muted)' }}>Assessments</span>
+                            <span className="text-sm font-semibold" style={{ color: 'var(--sb-muted)' }}>Assessments</span>
                             <div className="w-10 h-10 rounded-xl flex items-center justify-center border" style={{ backgroundColor: 'var(--sb-control)', borderColor: 'var(--sb-border-strong)', color: '#10b981' }}>
                                 <Award className="w-5 h-5 text-emerald-500" />
                             </div>

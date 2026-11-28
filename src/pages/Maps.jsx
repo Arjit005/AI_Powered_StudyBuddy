@@ -148,7 +148,7 @@ const Maps = () => {
     };
 
     return (
-        <div className="py-8 min-h-screen">
+        <div className="py-8 min-h-screen study-page-enter">
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Standardized PageHeader with Cloud Session Memory indicator */}
                 <PageHeader
@@ -172,19 +172,19 @@ const Maps = () => {
                 />
 
                 {/* Generator Bar */}
-                <div className="max-w-xl mx-auto mb-4 flex gap-3">
+                <div className="max-w-2xl mx-auto mb-4 flex flex-col sm:flex-row gap-3">
                     <input
                         type="text"
                         value={topic}
                         onChange={(e) => setTopic(e.target.value)}
                         onKeyDown={(e) => e.key === 'Enter' && generateDiagram()}
                         placeholder="Enter system/topic (e.g. Distributed Consensus, OAuth 2.0)..."
-                        className="flex-1 px-4 py-3 rounded-xl glass-input text-sm font-mono placeholder:text-slate-500"
+                        className="flex-1 px-4 py-3.5 rounded-2xl glass-input text-sm placeholder:text-slate-500"
                     />
                     <button
                         onClick={() => generateDiagram()}
                         disabled={loading || !topic.trim()}
-                        className="px-6 py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 hover:brightness-110 active:scale-95 transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)] disabled:opacity-40 flex items-center gap-2 cursor-pointer"
+                        className="sb-cta-btn px-6 py-3.5 rounded-2xl font-semibold text-sm disabled:opacity-40 flex items-center justify-center gap-2 cursor-pointer"
                     >
                         {loading ? (
                             <div className="w-4 h-4 border-2 border-slate-950 border-t-transparent rounded-full animate-spin" />
@@ -253,7 +253,7 @@ const Maps = () => {
                 )}
 
                 {/* Viewport Card */}
-                <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-white/5 relative min-h-[480px]">
+                <div className="page-surface p-4 sm:p-8 rounded-[1.75rem] relative min-h-[480px]">
                     {loading && (
                         <div className="flex flex-col items-center justify-center min-h-[400px] gap-3 text-slate-400 font-mono text-xs">
                             <div className="w-8 h-8 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin" />

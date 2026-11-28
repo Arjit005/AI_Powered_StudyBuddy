@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Sun, Moon, ArrowUpRight, Sparkles, HelpCircle } from 'lucide-react';
+import { Sun, Moon, ArrowUpRight, Sparkles, HelpCircle, Menu, X } from 'lucide-react';
 
 /**
  * Sticky blurred editorial Navbar with shortcuts popover, light/dark toggle, and Study Lab CTA.
  */
 export default function Navbar({ theme, toggleTheme, isLoggedIn, onOpenDrawer }) {
     const [shortcutsOpen, setShortcutsOpen] = useState(false);
+    const [mobileOpen, setMobileOpen] = useState(false);
 
     const scrollToSection = (id) => {
         const el = document.getElementById(id);
@@ -36,13 +37,13 @@ export default function Navbar({ theme, toggleTheme, isLoggedIn, onOpenDrawer })
                 {/* Brand Lockup */}
                 <Link to="/" className="flex items-center gap-2.5 group">
                     <span
-                        className="w-9 h-9 rounded-xl flex items-center justify-center border transition-all duration-300 group-hover:scale-105 group-hover:shadow-md shadow-indigo-500/20"
+                        className="w-9 h-9 rounded-xl flex items-center justify-center border transition-all duration-300 group-hover:rotate-[-4deg]"
                         style={{
-                            background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(56, 189, 248, 0.15) 100%)',
+                            background: 'var(--sb-gold-soft)',
                             borderColor: 'var(--sb-border-strong)',
                         }}
                     >
-                        <Sparkles className="w-4 h-4 text-indigo-500 dark:text-indigo-400 group-hover:rotate-12 transition-transform duration-300" />
+                        <Sparkles className="w-4 h-4" style={{ color: 'var(--sb-gold)' }} />
                     </span>
                     <span className="font-display font-extrabold text-xl tracking-tight" style={{ color: 'var(--sb-text)' }}>
                         Study<span className="hero-gradient-text ml-0.5">Buddy</span>
@@ -50,7 +51,7 @@ export default function Navbar({ theme, toggleTheme, isLoggedIn, onOpenDrawer })
                 </Link>
 
                 {/* Center Navigation Links */}
-                <nav className="hidden md:flex items-center gap-8 text-sm font-medium">
+                <nav className="hidden lg:flex items-center gap-8 text-sm font-medium">
                     <button
                         type="button"
                         onClick={() => scrollToSection('features')}
@@ -91,6 +92,16 @@ export default function Navbar({ theme, toggleTheme, isLoggedIn, onOpenDrawer })
                 <div className="flex items-center gap-2.5">
                     <button
                         type="button"
+                        onClick={() => setMobileOpen(value => !value)}
+                        aria-label={mobileOpen ? 'Close navigation' : 'Open navigation'}
+                        aria-expanded={mobileOpen}
+                        className="lg:hidden w-10 h-10 rounded-full border flex items-center justify-center"
+                        style={{ borderColor: 'var(--sb-border)', color: 'var(--sb-text)' }}
+                    >
+                        {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+                    </button>
+                    <button
+                        type="button"
                         onClick={() => setShortcutsOpen((v) => !v)}
                         aria-expanded={shortcutsOpen}
                         aria-label="Toggle keyboard shortcuts"
@@ -129,6 +140,19 @@ export default function Navbar({ theme, toggleTheme, isLoggedIn, onOpenDrawer })
                         <ArrowUpRight className="w-4 h-4" />
                     </Link>
                 </div>
+
+                {mobileOpen && (
+                    <nav className="lg:hidden absolute left-4 right-4 top-[calc(100%+0.5rem)] rounded-2xl border p-3 grid grid-cols-2 gap-2 shadow-xl" style={{ backgroundColor: 'var(--sb-surface-solid)', borderColor: 'var(--sb-border)' }} aria-label="Page navigation">
+                        {[
+                            { label: 'Features', id: 'features' },
+                            { label: 'Method', id: 'method' },
+                            { label: 'Live demo', id: 'demo' },
+                        ].map(item => (
+                            <button key={item.id} type="button" onClick={() => { scrollToSection(item.id); setMobileOpen(false); }} className="text-left rounded-xl px-3 py-2.5 text-sm" style={{ color: 'var(--sb-text)', backgroundColor: 'var(--sb-control)' }}>{item.label}</button>
+                        ))}
+                        {onOpenDrawer && <button type="button" onClick={() => { onOpenDrawer(); setMobileOpen(false); }} className="text-left rounded-xl px-3 py-2.5 text-sm" style={{ color: 'var(--sb-text)', backgroundColor: 'var(--sb-control)' }}>Explore modules</button>}
+                    </nav>
+                )}
 
                 {/* Shortcuts Popover */}
                 {shortcutsOpen && (

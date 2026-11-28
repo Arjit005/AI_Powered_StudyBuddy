@@ -47,19 +47,19 @@ export default function CTA({ reducedMotion = false, isLoggedIn = false }) {
                     style={{
                         borderColor: 'var(--sb-border-strong)',
                         background:
-                            'radial-gradient(circle at 20% 20%, rgba(0, 229, 255, 0.24), transparent 50%), radial-gradient(circle at 80% 80%, rgba(255, 46, 126, 0.22), transparent 55%), #0c0c14',
+                            'radial-gradient(circle at 15% 15%, color-mix(in srgb, var(--sb-emerald) 28%, transparent), transparent 52%), radial-gradient(circle at 88% 80%, color-mix(in srgb, var(--sb-gold) 24%, transparent), transparent 55%), var(--sb-surface-solid)',
                     }}
                 >
                     {/* Subtle architectural grid overlay */}
                     <div className="absolute inset-0 hero-grid-bg opacity-45 pointer-events-none" />
 
                     <div className="relative z-10 max-w-3xl mx-auto space-y-8">
-                        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/15 bg-white/5 text-[11px] font-mono uppercase tracking-[0.18em] text-slate-300">
-                            <span className="w-2 h-2 rounded-full bg-[#c6ff3d]" />
+                        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border text-xs uppercase tracking-[0.12em]" style={{ backgroundColor: 'var(--sb-control)', color: 'var(--sb-text-secondary)', borderColor: 'var(--sb-border)' }}>
+                            <span className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--sb-emerald)' }} />
                             <span>READY WHEN YOU ARE</span>
                         </div>
 
-                        <h2 className="font-display font-extrabold text-4xl sm:text-6xl tracking-tight leading-[1.06] text-white">
+                        <h2 className="font-display font-bold text-4xl sm:text-6xl tracking-tight leading-[1.06]" style={{ color: 'var(--sb-text)' }}>
                             Your next exam just got a{' '}
                             <span className="hero-gradient-text font-black">
                                 study buddy.
@@ -69,7 +69,7 @@ export default function CTA({ reducedMotion = false, isLoggedIn = false }) {
                         <div>
                             <Link
                                 to={isLoggedIn ? '/chat' : '/signup'}
-                                className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-white text-[#0a0a0f] font-bold text-sm sm:text-base hover:scale-[1.03] active:scale-95 transition-transform shadow-xl"
+                                className="sb-cta-btn inline-flex items-center gap-2 px-8 py-4 rounded-full font-bold text-sm sm:text-base"
                             >
                                 <span>Open the Study Lab</span>
                                 <ArrowUpRight className="w-4 h-4" />

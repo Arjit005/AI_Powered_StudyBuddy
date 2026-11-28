@@ -1,5 +1,5 @@
 import React from 'react';
-import { Cloud, Check, Loader2, AlertCircle } from 'lucide-react';
+import { Cloud, Check, Loader2 } from 'lucide-react';
 
 const PageHeader = ({ eyebrow, title, subtitle, actions, variant = 'default', syncStatus = null, lastSavedAt = null }) => {
     return (
@@ -13,14 +13,14 @@ const PageHeader = ({ eyebrow, title, subtitle, actions, variant = 'default', sy
                 <div className="flex flex-wrap items-center gap-2 mb-2">
                     {eyebrow && (
                         <div 
-                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-xs border transition-transform duration-200 hover:scale-105"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-sans text-xs border"
                             style={{
                                 backgroundColor: 'var(--sb-control)',
                                 borderColor: 'var(--sb-border-strong)',
                                 color: 'var(--sb-indigo)',
                             }}
                         >
-                            <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse" />
+                            <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: 'var(--sb-emerald)' }} />
                             {eyebrow}
                         </div>
                     )}
@@ -56,11 +56,11 @@ const PageHeader = ({ eyebrow, title, subtitle, actions, variant = 'default', sy
                         </div>
                     )}
                 </div>
-                <h1 className="text-2xl sm:text-3xl font-display font-black tracking-tight" style={{ color: 'var(--sb-text)' }}>
+                <h1 className="text-3xl sm:text-4xl font-display font-bold tracking-tight leading-tight" style={{ color: 'var(--sb-text)' }}>
                     {title}
                 </h1>
                 {subtitle && (
-                    <p className="text-xs sm:text-sm max-w-2xl leading-relaxed" style={{ color: 'var(--sb-muted)' }}>
+                    <p className="text-sm sm:text-base max-w-2xl leading-relaxed mt-1" style={{ color: 'var(--sb-text-secondary)' }}>
                         {subtitle}
                     </p>
                 )}

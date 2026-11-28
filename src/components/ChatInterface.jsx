@@ -2,18 +2,11 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { 
     Send, Bot, User, Trash2, Shield, Copy, Check, Download, Sparkles, 
-    Clock, RefreshCw, Plus, MessageSquare, Square,
-    PanelLeft, ChevronRight, Brain, X, BookOpen, ExternalLink
+    RefreshCw, Plus, MessageSquare, Square,
+    PanelLeft, ChevronRight, Brain, X, BookOpen
 } from 'lucide-react';
 import StructuredMessage from './StructuredMessage';
 import { apiRequest } from '../config/apiClient';
-
-const SUGGESTED_PROMPTS = [
-    "Explain how Photosynthesis works with a simple step-by-step diagram",
-    "Help me understand Calculus derivatives and integrals with real-life examples",
-    "Explain Database Indexing & B-Trees with a visual flowchart",
-    "Summarize the key events and causes of World War II",
-];
 
 const DEFAULT_GREETING = {
     role: 'ai',
@@ -626,14 +619,14 @@ const ChatInterface = () => {
         .flatMap(m => m.citations);
 
     return (
-        <section className="py-4 sm:py-6">
+        <section className="py-3 sm:py-6 study-page-enter study-chat">
             <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
                 {/* Main Viewport Container */}
-                <div className="flex h-[780px] w-full rounded-3xl glass-panel shadow-2xl overflow-hidden border border-emerald-950/40 relative">
+                <div className="flex h-[calc(100dvh-6rem)] min-h-[520px] max-h-[820px] w-full rounded-[1.5rem] glass-panel shadow-xl overflow-hidden border border-emerald-950/40 relative">
                     
                     {/* LEFT SIDEBAR: Multi-Session Manager */}
                     <div className={`transition-all duration-300 border-r border-emerald-950/60 bg-[#090d15]/95 flex flex-col ${
-                        sidebarOpen ? 'w-72 sm:w-80' : 'w-0 -ml-72 sm:-ml-80'
+                        sidebarOpen ? 'w-64 sm:w-72' : 'w-0 -ml-64 sm:-ml-72'
                     } overflow-hidden shrink-0 z-20`}>
                         {/* Sidebar Header */}
                         <div className="p-4 border-b border-emerald-950/60 flex items-center justify-between">
@@ -765,7 +758,7 @@ const ChatInterface = () => {
                                 </div>
 
                                 {/* Top Utility Controls */}
-                                <div className="flex items-center gap-2 shrink-0 ml-2">
+                                <div className="study-chat-tools flex items-center gap-2 shrink-0 ml-2">
                                     <button
                                         onClick={() => setRailOpen(!railOpen)}
                                         className={`p-2 rounded-xl border text-xs flex items-center gap-1.5 font-mono transition-colors ${
@@ -776,7 +769,7 @@ const ChatInterface = () => {
                                         title="View Grounded Source References"
                                     >
                                         <BookOpen className="w-3.5 h-3.5" />
-                                        <span className="hidden sm:inline">Sources</span>
+                                        <span className="chat-tool-label hidden sm:inline">Sources</span>
                                     </button>
                                     <button
                                         onClick={() => fetchChatHistory(activeConvId)}
@@ -784,7 +777,7 @@ const ChatInterface = () => {
                                         title="Reload chat from database"
                                     >
                                         <RefreshCw className={`w-3.5 h-3.5 ${loadingHistory ? 'animate-spin' : ''}`} />
-                                        <span className="hidden sm:inline">Sync sources</span>
+                                        <span className="chat-tool-label hidden sm:inline">Sync sources</span>
                                     </button>
                                     <button
                                         onClick={handleExportMarkdown}
@@ -792,7 +785,7 @@ const ChatInterface = () => {
                                         title="Export conversation to Markdown"
                                     >
                                         <Download className="w-3.5 h-3.5" />
-                                        <span className="hidden sm:inline">Export</span>
+                                        <span className="chat-tool-label hidden sm:inline">Export</span>
                                     </button>
                                     <button
                                         onClick={clearCurrentChat}
@@ -800,7 +793,7 @@ const ChatInterface = () => {
                                         title="Clear conversation history in this session"
                                     >
                                         <Trash2 className="w-3.5 h-3.5" />
-                                        <span className="hidden sm:inline">Clear</span>
+                                        <span className="chat-tool-label hidden sm:inline">Clear</span>
                                     </button>
                                 </div>
                             </div>
@@ -906,11 +899,7 @@ const ChatInterface = () => {
                             {/* Suggested Chips with right fade mask (FIX-21 / B3) */}
                             {messages.length <= 2 && (
                                 <div 
-                                    className="px-4 py-2 bg-[#0d1422] border-t border-emerald-950/30 flex items-center gap-2 overflow-x-auto text-xs no-scrollbar shrink-0"
-                                    style={{
-                                        maskImage: 'linear-gradient(to right, black 85%, transparent)',
-                                        WebkitMaskImage: 'linear-gradient(to right, black 85%, transparent)'
-                                    }}
+                                    className="px-4 py-3 bg-[#0d1422] border-t border-emerald-950/30 flex flex-wrap items-center gap-2 text-xs shrink-0"
                                 >
                                     <span className="text-slate-400 font-mono flex items-center gap-1 shrink-0 text-xs">
                                         <Sparkles className="w-3 h-3 text-emerald-400" /> Quick Topics:
@@ -990,7 +979,7 @@ const ChatInterface = () => {
 
                         {/* RIGHT SOURCE RAIL / SLIDE-OVER (FIX-02, FIX-03) */}
                         <aside className={`
-                            ${railOpen ? 'translate-x-0' : 'translate-x-full xl:translate-x-0 xl:block'}
+                            ${railOpen ? 'translate-x-0' : 'translate-x-full xl:hidden'}
                             fixed xl:static inset-y-0 right-0 z-30 xl:z-auto
                             w-[min(360px,90vw)] xl:w-[340px] shrink-0
                             bg-[#090d16] xl:bg-[#090d16]/90

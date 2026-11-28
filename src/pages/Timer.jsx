@@ -92,9 +92,9 @@ const StudyTimer = () => {
     const progressPercentage = ((totalTime - timeLeft) / totalTime) * 100;
 
     return (
-        <div className="py-16 min-h-screen flex flex-col items-center justify-center">
+        <div className="py-10 sm:py-16 min-h-[calc(100vh-4rem)] flex flex-col items-center justify-center study-page-enter">
             <div className="max-w-md w-full px-4">
-                <div className="glass-panel-glow rounded-3xl p-8 sm:p-10 text-center relative overflow-hidden border shadow-2xl card-motion-3d">
+                <div className="page-surface rounded-[2rem] p-7 sm:p-10 text-center relative overflow-hidden">
                     {/* Top Progress bar */}
                     <div className="absolute top-0 left-0 w-full h-1.5 bg-slate-800">
                         <div
@@ -129,10 +129,10 @@ const StudyTimer = () => {
 
                     {/* Timer Display */}
                     <div className="mb-10 relative">
-                        <div className="text-7xl sm:text-8xl font-black text-white font-mono tracking-tighter drop-shadow-[0_0_20px_rgba(16,185,129,0.2)]">
+                        <div className="text-7xl sm:text-8xl font-display font-semibold tracking-tight" style={{ color: 'var(--sb-text)' }}>
                             {formatTime(timeLeft)}
                         </div>
-                        <p className="text-xs font-mono text-slate-400 mt-3 flex items-center justify-center gap-1.5">
+                        <p className="text-sm text-slate-400 mt-3 flex items-center justify-center gap-1.5">
                             {isActive ? (
                                 <>
                                     <Flame className="w-4 h-4 text-emerald-400 animate-pulse" />
@@ -148,11 +148,13 @@ const StudyTimer = () => {
                     <div className="flex items-center justify-center gap-5">
                         <button
                             onClick={toggleTimer}
-                            className={`w-16 h-16 rounded-2xl flex items-center justify-center text-slate-950 font-bold shadow-xl transition-all hover:scale-105 active:scale-95 ${
+                            aria-label={isActive ? 'Pause focus timer' : 'Start focus timer'}
+                            className={`w-[4.5rem] h-[4.5rem] rounded-full flex items-center justify-center text-white font-bold shadow-lg transition-all hover:scale-[1.04] active:scale-[0.98] ${
                                 isActive
-                                    ? 'bg-amber-400 shadow-amber-400/20'
-                                    : 'bg-gradient-to-r from-emerald-400 to-teal-400 shadow-emerald-400/30'
+                                    ? 'bg-amber-600 shadow-amber-800/20'
+                                    : ''
                             }`}
+                            style={{ backgroundColor: isActive ? 'var(--sb-gold)' : 'var(--sb-emerald)' }}
                         >
                             {isActive ? <Pause className="w-7 h-7 fill-current" /> : <Play className="w-7 h-7 fill-current ml-1" />}
                         </button>

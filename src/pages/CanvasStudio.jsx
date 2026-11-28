@@ -547,21 +547,27 @@ export default function CanvasStudio() {
   };
 
   return (
-    <div className="h-screen bg-slate-950 text-white flex flex-col overflow-hidden">
+    <div className="h-[100dvh] flex flex-col overflow-hidden study-page-enter" style={{ backgroundColor: 'var(--sb-bg)', color: 'var(--sb-text)' }}>
       {/* Top Banner / Controls */}
-      <div className="glass-panel border-b border-white/10 px-6 py-3.5 flex flex-wrap items-center justify-between gap-4 shrink-0 z-20">
+      <div className="border-b px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 shrink-0 z-20" style={{ backgroundColor: 'var(--sb-surface-elevated)', borderColor: 'var(--sb-border)' }}>
         <div className="flex items-center gap-3">
           <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400">
             <Layout className="w-5 h-5" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-lg font-bold text-white">Visual Canvas Studio</h1>
+            <h1 className="text-lg sm:text-xl font-display font-bold" style={{ color: 'var(--sb-text)' }}>Visual Canvas Studio</h1>
               <span className="px-2 py-0.5 rounded-full text-[10px] uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
                 <Sparkles className="w-3 h-3 text-emerald-400 animate-pulse" /> AI Visuals
               </span>
+              {artifactStatus && (
+                <span className="hidden sm:inline-flex items-center gap-1 text-xs" style={{ color: 'var(--sb-muted)' }} aria-live="polite">
+                  {artifactStatus === 'saving' ? <Save className="w-3.5 h-3.5 animate-pulse" /> : <Check className="w-3.5 h-3.5" />}
+                  {artifactStatus === 'saving' ? 'Saving' : artifactStatus === 'saved' ? 'Saved' : 'Local copy'}
+                </span>
+              )}
             </div>
-            <p className="text-xs text-slate-400">Interactive visual canvas for flowcharts, mind maps, and concept diagrams</p>
+            <p className="text-sm" style={{ color: 'var(--sb-text-secondary)' }}>A flexible space for flowcharts, mind maps, and concept diagrams</p>
           </div>
         </div>
 

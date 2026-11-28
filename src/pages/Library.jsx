@@ -195,7 +195,7 @@ export default function Library() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white pt-24 pb-16 px-4 md:px-8 max-w-7xl mx-auto animate-fade-in">
+    <div className="min-h-screen pt-10 sm:pt-12 pb-16 px-4 md:px-8 max-w-7xl mx-auto study-page-enter" style={{ backgroundColor: 'var(--sb-bg)', color: 'var(--sb-text)' }}>
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
         <div>
@@ -204,8 +204,8 @@ export default function Library() {
               <BookOpen className="w-6 h-6" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-white tracking-tight">Personal Study Library</h1>
-              <p className="text-sm text-slate-400">All your saved AI summaries, canvas models, quizzes, and decks</p>
+              <h1 className="text-3xl sm:text-4xl font-display font-bold tracking-tight" style={{ color: 'var(--sb-text)' }}>Your Study Library</h1>
+              <p className="text-sm sm:text-base" style={{ color: 'var(--sb-text-secondary)' }}>A growing collection of your summaries, maps, quizzes, and decks.</p>
             </div>
           </div>
         </div>

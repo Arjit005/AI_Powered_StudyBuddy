@@ -131,8 +131,8 @@ const SignupPage = () => {
 
     if (isSuccess) {
         return (
-            <div className="min-h-screen bg-[#07090e] flex items-center justify-center p-4">
-                <div className="max-w-md w-full text-center space-y-6 rounded-3xl p-10 bg-slate-900/90 backdrop-blur-2xl border border-white/10 shadow-2xl animate-in fade-in zoom-in duration-300">
+            <div className="min-h-screen flex items-center justify-center p-4" style={{ backgroundColor: 'var(--sb-bg)', color: 'var(--sb-text)' }}>
+                <div className="page-surface max-w-md w-full text-center space-y-6 rounded-[2rem] p-10 study-page-enter">
                     <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-400 mb-2">
                         <CheckCircle2 className="w-10 h-10 text-emerald-400 animate-bounce" />
                     </div>
@@ -144,22 +144,21 @@ const SignupPage = () => {
     }
 
     return (
-        <div className="min-h-screen bg-[#07090e] flex items-center justify-center p-4 relative overflow-hidden">
+        <div className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden" style={{ backgroundColor: 'var(--sb-bg)', color: 'var(--sb-text)' }}>
             {/* Ambient Lighting Meshes */}
-            <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-tr from-indigo-500/15 via-emerald-500/10 to-cyan-500/15 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute bottom-10 right-10 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="study-atmosphere" aria-hidden="true" />
 
             <div className="max-w-lg w-full relative z-10 py-8">
-                <div className="rounded-3xl p-8 sm:p-10 shadow-2xl bg-slate-900/90 backdrop-blur-2xl border border-white/10 relative overflow-hidden">
+                <div className="page-surface rounded-[2rem] p-8 sm:p-10 relative overflow-hidden">
                     {/* Top Decorative accent */}
-                    <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-500" />
+                    <div className="absolute top-0 left-0 right-0 h-1" style={{ background: 'linear-gradient(90deg, var(--sb-emerald), var(--sb-gold))' }} />
 
                     <div className="text-center mb-8">
                         <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-tr from-emerald-500/20 to-teal-400/20 border border-emerald-500/30 mb-4 shadow-[0_0_20px_rgba(16,185,129,0.3)]">
                             <Brain className="w-8 h-8 text-emerald-400" />
                         </div>
-                        <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight font-display">Create Account</h1>
-                        <p className="text-slate-400 text-sm mt-1">Join AI Study Buddy to learn faster and study smarter</p>
+                        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight font-display" style={{ color: 'var(--sb-text)' }}>Create your account</h1>
+                        <p className="text-sm sm:text-base mt-2" style={{ color: 'var(--sb-text-secondary)' }}>Make a little more room for focused learning.</p>
                     </div>
 
                     {error && (
@@ -174,7 +173,8 @@ const SignupPage = () => {
                         type="button"
                         onClick={handleGoogleSignIn}
                         disabled={isLoading || isGoogleLoading}
-                        className="w-full mb-5 py-3 px-4 rounded-xl font-medium text-sm bg-slate-950/90 hover:bg-slate-800 border border-slate-700/80 text-white transition-all flex items-center justify-center gap-3 shadow-lg hover:border-emerald-500/50 cursor-pointer disabled:opacity-50"
+                        className="w-full mb-5 py-3 px-4 rounded-xl font-medium text-sm border transition-all flex items-center justify-center gap-3 cursor-pointer disabled:opacity-60"
+                        style={{ backgroundColor: 'var(--sb-surface-solid)', borderColor: 'var(--sb-border)', color: 'var(--sb-text)' }}
                     >
                         {isGoogleLoading ? (
                             <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -191,7 +191,7 @@ const SignupPage = () => {
 
                     <div className="relative flex items-center justify-center mb-5">
                         <div className="border-t border-slate-700/60 w-full" />
-                        <span className="bg-slate-900 px-3 text-[11px] font-mono text-slate-400 uppercase tracking-wider">Or sign up with email</span>
+                        <span className="bg-slate-900 px-3 whitespace-nowrap text-xs font-medium uppercase tracking-wide" style={{ color: 'var(--sb-muted)' }}>Or sign up with email</span>
                         <div className="border-t border-slate-700/60 w-full" />
                     </div>
 
@@ -208,7 +208,7 @@ const SignupPage = () => {
                                     placeholder="e.g. arjit_dev"
                                     value={username}
                                     onChange={(e) => setUsername(e.target.value)}
-                                    className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-950/80 border border-slate-700/80 text-white text-sm font-mono placeholder:text-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                                    className="glass-input w-full pl-10 pr-4 py-3 rounded-xl text-sm placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition-all"
                                 />
                             </div>
                         </div>
@@ -225,7 +225,7 @@ const SignupPage = () => {
                                     placeholder="student@example.com"
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
-                                    className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-950/80 border border-slate-700/80 text-white text-sm font-mono placeholder:text-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                                    className="glass-input w-full pl-10 pr-4 py-3 rounded-xl text-sm placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition-all"
                                 />
                             </div>
                         </div>
@@ -245,7 +245,7 @@ const SignupPage = () => {
                                     placeholder="Enter secure password"
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
-                                    className="w-full pl-10 pr-10 py-3 rounded-xl bg-slate-950/80 border border-slate-700/80 text-white text-sm font-mono placeholder:text-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                                    className="glass-input w-full pl-10 pr-10 py-3 rounded-xl text-sm placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition-all"
                                 />
                                 <button
                                     type="button"
@@ -304,7 +304,7 @@ const SignupPage = () => {
                                     placeholder="Re-enter password"
                                     value={confirmPassword}
                                     onChange={(e) => setConfirmPassword(e.target.value)}
-                                    className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-950/80 border border-slate-700/80 text-white text-sm font-mono placeholder:text-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                                    className="glass-input w-full pl-10 pr-4 py-3 rounded-xl text-sm placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition-all"
                                 />
                             </div>
                         </div>

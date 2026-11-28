@@ -249,7 +249,7 @@ const Quiz = () => {
                         >
                             <Zap className="w-6 h-6 text-indigo-500 animate-pulse" />
                         </div>
-                        <label className="block text-xs font-mono uppercase tracking-wider mb-3 font-semibold" style={{ color: 'var(--sb-muted)' }}>
+                        <label className="block text-sm font-semibold mb-3" style={{ color: 'var(--sb-text-secondary)' }}>
                             Enter Subject or Topic
                         </label>
                         <input
