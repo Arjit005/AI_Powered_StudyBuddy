@@ -193,12 +193,7 @@ function App() {
           {/* Public Routes */}
           <Route path="/login" element={<LoginPage />} />
           <Route path="/signup" element={<SignupPage />} />
-          <Route path="/" element={
-            <>
-              <Header />
-              <Home />
-            </>
-          } />
+          <Route path="/" element={<Home />} />
 
           {/* Protected Routes */}
           <Route path="/chat" element={

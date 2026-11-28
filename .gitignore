@@ -64,3 +64,10 @@ htmlcov/
 # Temporary files
 *.tmp
 *.bak
+
+# Vite build output
+dist/
+.vite-cache/
+
+# Python virtual env
+.venv/
