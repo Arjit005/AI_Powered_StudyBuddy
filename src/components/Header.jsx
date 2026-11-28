@@ -14,13 +14,17 @@ import {
     Clock,
     FileSpreadsheet,
     Palette,
-    Bookmark
+    Bookmark,
+    Sun,
+    Moon
 } from 'lucide-react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { useTheme } from '../hooks/useTheme';
 
 const Header = () => {
     const navigate = useNavigate();
     const location = useLocation();
+    const { theme, toggleTheme } = useTheme();
     const [user, setUser] = useState(null);
     const [openMenu, setOpenMenu] = useState(null);
     const openMenuRef = useRef(openMenu);
@@ -120,34 +124,48 @@ const Header = () => {
     const isWorkspaceActive = workspaceItems.some(w => location.pathname === w.path);
 
     return (
-        <header className="sticky top-0 z-40 bg-[#0b0f17]/90 backdrop-blur-xl supports-[backdrop-filter]:bg-[#0b0f17]/80 border-b border-white/10">
+        <header 
+            className="sticky top-0 z-40 backdrop-blur-xl border-b transition-colors duration-200"
+            style={{
+                backgroundColor: 'var(--sb-surface)',
+                borderColor: 'var(--sb-border)',
+                color: 'var(--sb-text)',
+            }}
+        >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between items-center h-16">
-                    {/* Brand Logo (FIX-08: Emerald-only hue) */}
+                    {/* Brand Logo */}
                     <div className="flex items-center gap-8">
                         <Link to="/" className="flex items-center gap-3 group focus-visible:ring-2 focus-visible:ring-emerald-500/70 rounded-xl p-1">
-                            <div className="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center group-hover:border-emerald-400 transition-all shadow-[0_0_15px_rgba(16,185,129,0.2)]">
-                                <Brain className="h-5 w-5 text-emerald-400 group-hover:scale-105 transition-transform" />
+                            <div 
+                                className="w-9 h-9 rounded-xl flex items-center justify-center transition-all border"
+                                style={{
+                                    backgroundColor: 'var(--sb-control)',
+                                    borderColor: 'var(--sb-border-strong)',
+                                }}
+                            >
+                                <Brain className="h-5 w-5 text-emerald-600 dark:text-emerald-400 group-hover:scale-105 transition-transform" />
                             </div>
-                            <span className="text-base sm:text-lg font-bold text-white tracking-tight">
+                            <span className="text-base sm:text-lg font-display font-bold tracking-tight" style={{ color: 'var(--sb-text)' }}>
                                 Study Buddy
                             </span>
                         </Link>
 
-                        {/* Navigation Links (FIX-09: active underline & state indicator) */}
+                        {/* Navigation Links */}
                         <nav className="hidden md:flex items-center gap-1.5 text-sm font-medium">
                             <Link
                                 to="/chat"
-                                className={`flex items-center gap-2 px-3 py-1.5 rounded-lg transition-all relative ${
-                                    location.pathname === '/chat'
-                                        ? 'bg-white/[0.08] text-white font-semibold'
-                                        : 'text-slate-300 hover:text-white hover:bg-white/[0.04]'
-                                } focus-visible:ring-2 focus-visible:ring-emerald-500/70`}
+                                className="flex items-center gap-2 px-3 py-1.5 rounded-xl transition-all relative border border-transparent hover:border-[var(--sb-border)]"
+                                style={{
+                                    backgroundColor: location.pathname === '/chat' ? 'var(--sb-control-hover)' : 'transparent',
+                                    color: location.pathname === '/chat' ? 'var(--sb-text)' : 'var(--sb-muted)',
+                                    fontWeight: location.pathname === '/chat' ? 600 : 500,
+                                }}
                             >
-                                <Sparkles className="w-4 h-4 text-emerald-400" />
+                                <Sparkles className="w-4 h-4 text-teal-600 dark:text-teal-400" />
                                 <span>AI Tutor</span>
                                 {location.pathname === '/chat' && (
-                                    <span className="absolute bottom-[-10px] left-3 right-3 h-[2px] bg-emerald-400 rounded-full" />
+                                    <span className="absolute bottom-[-10px] left-3 right-3 h-[2px] bg-emerald-500 rounded-full" />
                                 )}
                             </Link>
 
@@ -159,23 +177,31 @@ const Header = () => {
                                     }}
                                     aria-expanded={toolsOpen}
                                     aria-haspopup="true"
-                                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all relative ${
-                                        isToolsActive || toolsOpen
-                                            ? 'bg-white/[0.08] text-white font-semibold'
-                                            : 'text-slate-300 hover:text-white hover:bg-white/[0.04]'
-                                    } focus-visible:ring-2 focus-visible:ring-emerald-500/70`}
+                                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition-all relative border border-transparent hover:border-[var(--sb-border)]"
+                                    style={{
+                                        backgroundColor: (isToolsActive || toolsOpen) ? 'var(--sb-control-hover)' : 'transparent',
+                                        color: (isToolsActive || toolsOpen) ? 'var(--sb-text)' : 'var(--sb-muted)',
+                                        fontWeight: isToolsActive ? 600 : 500,
+                                    }}
                                 >
-                                    <GraduationCap className="w-4 h-4 text-emerald-400" />
+                                    <GraduationCap className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                                     <span>Study Tools</span>
-                                    <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${toolsOpen ? 'rotate-180 text-emerald-400' : ''}`} />
+                                    <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${toolsOpen ? 'rotate-180 text-emerald-500' : 'text-stone-400'}`} />
                                     {isToolsActive && (
-                                        <span className="absolute bottom-[-10px] left-3 right-3 h-[2px] bg-emerald-400 rounded-full" />
+                                        <span className="absolute bottom-[-10px] left-3 right-3 h-[2px] bg-emerald-500 rounded-full" />
                                     )}
                                 </button>
 
                                 {toolsOpen && (
-                                    <div className="absolute top-11 left-0 w-64 p-2 bg-[#0e1626] border border-white/15 rounded-2xl shadow-2xl z-50 backdrop-blur-xl animate-in fade-in zoom-in-95 duration-150" role="menu">
-                                        <div className="px-3 py-1.5 text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                                    <div 
+                                        className="absolute top-11 left-0 w-64 p-2 rounded-2xl shadow-xl z-50 backdrop-blur-xl border"
+                                        style={{
+                                            backgroundColor: 'var(--sb-surface-solid)',
+                                            borderColor: 'var(--sb-border)',
+                                        }}
+                                        role="menu"
+                                    >
+                                        <div className="px-3 py-1.5 text-[11px] font-mono font-semibold uppercase tracking-wider" style={{ color: 'var(--sb-muted)' }}>
                                             Practice & Memorize
                                         </div>
                                         <div className="space-y-1">
@@ -187,18 +213,24 @@ const Header = () => {
                                                         key={tool.path}
                                                         to={tool.path}
                                                         role="menuitem"
-                                                        className={`flex items-start gap-3 p-2 rounded-xl transition-all ${
-                                                            active 
-                                                                ? 'bg-emerald-500/20 text-emerald-300 font-semibold' 
-                                                                : 'hover:bg-slate-800/60 text-slate-300 hover:text-white'
-                                                        }`}
+                                                        className="flex items-start gap-3 p-2 rounded-xl transition-all"
+                                                        style={{
+                                                            backgroundColor: active ? 'var(--sb-control-hover)' : 'transparent',
+                                                            color: active ? 'var(--sb-text)' : 'var(--sb-muted)',
+                                                        }}
                                                     >
-                                                        <div className={`p-1.5 rounded-lg shrink-0 ${active ? 'bg-emerald-500/30 text-emerald-300' : 'bg-slate-800 text-slate-400'}`}>
+                                                        <div 
+                                                            className="p-1.5 rounded-lg shrink-0"
+                                                            style={{
+                                                                backgroundColor: active ? 'var(--sb-gold-soft)' : 'var(--sb-control)',
+                                                                color: active ? 'var(--sb-gold)' : 'var(--sb-muted)',
+                                                            }}
+                                                        >
                                                             <Icon className="w-4 h-4" />
                                                         </div>
                                                         <div>
-                                                            <div className="text-xs font-semibold">{tool.label}</div>
-                                                            <div className="text-xs text-slate-400 leading-tight">{tool.desc}</div>
+                                                            <div className="text-xs font-semibold" style={{ color: 'var(--sb-text)' }}>{tool.label}</div>
+                                                            <div className="text-xs leading-tight" style={{ color: 'var(--sb-muted)' }}>{tool.desc}</div>
                                                         </div>
                                                     </Link>
                                                 );
@@ -216,23 +248,31 @@ const Header = () => {
                                     }}
                                     aria-expanded={workspaceOpen}
                                     aria-haspopup="true"
-                                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all relative ${
-                                        isWorkspaceActive || workspaceOpen
-                                            ? 'bg-white/[0.08] text-white font-semibold'
-                                            : 'text-slate-300 hover:text-white hover:bg-white/[0.04]'
-                                    } focus-visible:ring-2 focus-visible:ring-emerald-500/70`}
+                                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition-all relative border border-transparent hover:border-[var(--sb-border)]"
+                                    style={{
+                                        backgroundColor: (isWorkspaceActive || workspaceOpen) ? 'var(--sb-control-hover)' : 'transparent',
+                                        color: (isWorkspaceActive || workspaceOpen) ? 'var(--sb-text)' : 'var(--sb-muted)',
+                                        fontWeight: isWorkspaceActive ? 600 : 500,
+                                    }}
                                 >
-                                    <FolderKanban className="w-4 h-4 text-emerald-400" />
+                                    <FolderKanban className="w-4 h-4 text-amber-600 dark:text-amber-400" />
                                     <span>Workspace</span>
-                                    <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${workspaceOpen ? 'rotate-180 text-emerald-400' : ''}`} />
+                                    <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${workspaceOpen ? 'rotate-180 text-amber-500' : 'text-stone-400'}`} />
                                     {isWorkspaceActive && (
-                                        <span className="absolute bottom-[-10px] left-3 right-3 h-[2px] bg-emerald-400 rounded-full" />
+                                        <span className="absolute bottom-[-10px] left-3 right-3 h-[2px] bg-amber-500 rounded-full" />
                                     )}
                                 </button>
 
                                 {workspaceOpen && (
-                                    <div className="absolute top-11 left-0 w-64 p-2 bg-[#0e1626] border border-white/15 rounded-2xl shadow-2xl z-50 backdrop-blur-xl animate-in fade-in zoom-in-95 duration-150" role="menu">
-                                        <div className="px-3 py-1.5 text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                                    <div 
+                                        className="absolute top-11 left-0 w-64 p-2 rounded-2xl shadow-xl z-50 backdrop-blur-xl border"
+                                        style={{
+                                            backgroundColor: 'var(--sb-surface-solid)',
+                                            borderColor: 'var(--sb-border)',
+                                        }}
+                                        role="menu"
+                                    >
+                                        <div className="px-3 py-1.5 text-[11px] font-mono font-semibold uppercase tracking-wider" style={{ color: 'var(--sb-muted)' }}>
                                             Content & Notes
                                         </div>
                                         <div className="space-y-1">
@@ -243,18 +283,24 @@ const Header = () => {
                                                     <Link
                                                         key={item.path}
                                                         to={item.path}
-                                                        className={`flex items-start gap-3 p-2 rounded-xl transition-all ${
-                                                            active 
-                                                                ? 'bg-emerald-500/20 text-emerald-300 font-semibold' 
-                                                                : 'hover:bg-slate-800/60 text-slate-300 hover:text-white'
-                                                        }`}
+                                                        className="flex items-start gap-3 p-2 rounded-xl transition-all"
+                                                        style={{
+                                                            backgroundColor: active ? 'var(--sb-control-hover)' : 'transparent',
+                                                            color: active ? 'var(--sb-text)' : 'var(--sb-muted)',
+                                                        }}
                                                     >
-                                                        <div className={`p-1.5 rounded-lg shrink-0 ${active ? 'bg-emerald-500/30 text-emerald-300' : 'bg-slate-800 text-slate-400'}`}>
+                                                        <div 
+                                                            className="p-1.5 rounded-lg shrink-0"
+                                                            style={{
+                                                                backgroundColor: active ? 'var(--sb-gold-soft)' : 'var(--sb-control)',
+                                                                color: active ? 'var(--sb-gold)' : 'var(--sb-muted)',
+                                                            }}
+                                                        >
                                                             <Icon className="w-4 h-4" />
                                                         </div>
                                                         <div>
-                                                            <div className="text-xs font-semibold">{item.label}</div>
-                                                            <div className="text-xs text-slate-400 leading-tight">{item.desc}</div>
+                                                            <div className="text-xs font-semibold" style={{ color: 'var(--sb-text)' }}>{item.label}</div>
+                                                            <div className="text-xs leading-tight" style={{ color: 'var(--sb-muted)' }}>{item.desc}</div>
                                                         </div>
                                                     </Link>
                                                 );
@@ -266,47 +312,73 @@ const Header = () => {
 
                             <Link
                                 to="/progress"
-                                className={`px-3 py-1.5 rounded-lg transition-all relative ${
-                                    location.pathname === '/progress'
-                                        ? 'bg-white/[0.08] text-white font-semibold'
-                                        : 'text-slate-300 hover:text-white hover:bg-white/[0.04]'
-                                } focus-visible:ring-2 focus-visible:ring-emerald-500/70`}
+                                className="px-3 py-1.5 rounded-xl transition-all relative border border-transparent hover:border-[var(--sb-border)]"
+                                style={{
+                                    backgroundColor: location.pathname === '/progress' ? 'var(--sb-control-hover)' : 'transparent',
+                                    color: location.pathname === '/progress' ? 'var(--sb-text)' : 'var(--sb-muted)',
+                                    fontWeight: location.pathname === '/progress' ? 600 : 500,
+                                }}
                             >
                                 <span>Analytics</span>
                                 {location.pathname === '/progress' && (
-                                    <span className="absolute bottom-[-10px] left-3 right-3 h-[2px] bg-emerald-400 rounded-full" />
+                                    <span className="absolute bottom-[-10px] left-3 right-3 h-[2px] bg-emerald-500 rounded-full" />
                                 )}
                             </Link>
                         </nav>
                     </div>
 
-                    {/* Right Side: Quick Search & Profile / Auth */}
-                    <div className="flex items-center gap-3">
+                    {/* Right Side: Quick Search, Dark/Light Mode, Profile / Auth */}
+                    <div className="flex items-center gap-2.5">
+                        {/* Theme Toggle Button */}
+                        <button
+                            onClick={toggleTheme}
+                            aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+                            className="w-8 h-8 rounded-xl flex items-center justify-center border transition-all hover:scale-105"
+                            style={{
+                                backgroundColor: 'var(--sb-control)',
+                                borderColor: 'var(--sb-border)',
+                                color: 'var(--sb-text)',
+                            }}
+                        >
+                            {theme === 'light' ? <Moon className="w-3.5 h-3.5" /> : <Sun className="w-3.5 h-3.5" />}
+                        </button>
+
                         {/* Command Palette Trigger */}
                         <button
                             onClick={() => window.dispatchEvent(new CustomEvent('study-buddy:open-palette'))}
-                            className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900/80 border border-white/15 text-slate-300 hover:text-white hover:border-emerald-500/40 text-xs transition-all focus-visible:ring-2 focus-visible:ring-emerald-500/70"
+                            className="flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs transition-all hover:border-[var(--sb-border-strong)]"
+                            style={{
+                                backgroundColor: 'var(--sb-control)',
+                                borderColor: 'var(--sb-border)',
+                                color: 'var(--sb-muted)',
+                            }}
                             title="Quick Search (Ctrl+K)"
                         >
-                            <Search className="w-3.5 h-3.5 text-emerald-400" />
+                            <Search className="w-3.5 h-3.5 text-emerald-500" />
                             <span className="hidden sm:inline text-xs">Search</span>
-                            <kbd className="hidden sm:inline px-1.5 py-0.5 rounded bg-slate-800 text-xs text-slate-300 border border-white/10 font-mono">⌘K</kbd>
+                            <kbd className="hidden sm:inline px-1.5 py-0.5 rounded text-xs font-mono border" style={{ backgroundColor: 'var(--sb-surface-solid)', borderColor: 'var(--sb-border)' }}>⌘K</kbd>
                         </button>
 
                         {user ? (
                             <div className="flex items-center gap-2">
-                                <div className="flex items-center gap-2 pl-2.5 py-1 pr-1 bg-slate-900/80 border border-white/15 rounded-xl">
-                                    <div className="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-xs uppercase">
+                                <div 
+                                    className="flex items-center gap-2 pl-2.5 py-1 pr-1 border rounded-xl"
+                                    style={{
+                                        backgroundColor: 'var(--sb-control)',
+                                        borderColor: 'var(--sb-border)',
+                                    }}
+                                >
+                                    <div className="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-xs uppercase">
                                         {typeof user.username === 'string' && user.username ? user.username.slice(0, 2) : 'SB'}
                                     </div>
-                                    <span className="text-xs text-slate-300 max-w-[90px] truncate hidden sm:inline">
+                                    <span className="text-xs max-w-[90px] truncate hidden sm:inline" style={{ color: 'var(--sb-text)' }}>
                                         {typeof user.username === 'string' ? user.username : (typeof user.email === 'string' ? user.email.split('@')[0] : 'Student')}
                                     </span>
                                 </div>
 
                                 <button
                                     onClick={handleLogout}
-                                    className="p-2 rounded-xl text-slate-400 hover:text-rose-400 hover:bg-rose-950/20 border border-transparent hover:border-rose-900/30 transition-all focus-visible:ring-2 focus-visible:ring-emerald-500/70"
+                                    className="p-2 rounded-xl text-stone-400 hover:text-rose-500 hover:bg-rose-500/10 border border-transparent hover:border-rose-500/30 transition-all"
                                     title="Log out"
                                 >
                                     <LogOut className="w-4 h-4" />
@@ -316,13 +388,23 @@ const Header = () => {
                             <div className="flex items-center gap-2">
                                 <Link
                                     to="/login"
-                                    className="text-xs font-medium text-slate-300 hover:text-white px-3 py-1.5 rounded-xl border border-white/15 hover:border-slate-700 bg-slate-900/60 transition-all focus-visible:ring-2 focus-visible:ring-emerald-500/70"
+                                    className="text-xs font-medium px-3 py-1.5 rounded-xl border transition-all hover:border-[var(--sb-border-strong)]"
+                                    style={{
+                                        backgroundColor: 'var(--sb-control)',
+                                        borderColor: 'var(--sb-border)',
+                                        color: 'var(--sb-text)',
+                                    }}
                                 >
                                     Sign In
                                 </Link>
                                 <Link
                                     to="/signup"
-                                    className="text-xs font-bold text-slate-950 bg-emerald-400 hover:bg-emerald-300 px-3.5 py-1.5 rounded-xl transition-all shadow-[0_0_15px_rgba(16,185,129,0.3)] focus-visible:ring-2 focus-visible:ring-emerald-500/70"
+                                    className="text-xs font-bold px-3.5 py-1.5 rounded-xl transition-all shadow-md"
+                                    style={{
+                                        background: 'var(--sb-cta-bg)',
+                                        color: 'var(--sb-cta-text)',
+                                        border: '1px solid var(--sb-cta-border)',
+                                    }}
                                 >
                                     Get Started
                                 </Link>

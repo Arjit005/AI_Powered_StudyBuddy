@@ -75,18 +75,31 @@ const FlipCard3D = ({
                 {/* ================= FRONT FACE (Prompt) ================= */}
                 <div
                     aria-hidden={isFlipped}
-                    className="absolute inset-0 w-full h-full rounded-3xl p-8 flex flex-col justify-between bg-gradient-to-br from-slate-900/90 via-slate-900/70 to-slate-950/90 border border-slate-800/80 shadow-[0_10px_35px_rgba(0,0,0,0.5)] backdrop-blur-2xl transition-all"
+                    className="absolute inset-0 w-full h-full rounded-3xl p-8 flex flex-col justify-between border shadow-xl backdrop-blur-2xl transition-all"
                     style={{
                         backfaceVisibility: 'hidden',
                         WebkitBackfaceVisibility: 'hidden',
+                        backgroundColor: 'var(--sb-surface-solid)',
+                        borderColor: 'var(--sb-border)',
+                        color: 'var(--sb-text)',
                     }}
                 >
                     {/* Atmospheric Glow */}
-                    <div className="absolute top-0 right-0 w-44 h-44 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+                    <div 
+                        className="absolute top-0 right-0 w-44 h-44 rounded-full blur-3xl pointer-events-none"
+                        style={{ backgroundColor: 'var(--sb-gold-soft)' }}
+                    />
 
                     {/* Header */}
                     <div className="flex justify-between items-center text-xs font-mono">
-                        <span className="px-3 py-1 rounded-full bg-slate-950/80 border border-slate-800 text-emerald-400 flex items-center gap-1.5 shadow-sm">
+                        <span 
+                            className="px-3 py-1 rounded-full border flex items-center gap-1.5 shadow-sm"
+                            style={{
+                                backgroundColor: 'var(--sb-control)',
+                                borderColor: 'var(--sb-border)',
+                                color: 'var(--sb-cyan)',
+                            }}
+                        >
                             <Sparkles className="w-3.5 h-3.5" />
                             QUESTION / PROMPT
                         </span>
@@ -103,31 +116,36 @@ const FlipCard3D = ({
                                     e.stopPropagation();
                                     onReadCard?.();
                                 }}
-                                className="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors"
+                                className="p-2 rounded-xl transition-colors border"
+                                style={{
+                                    backgroundColor: 'var(--sb-control)',
+                                    borderColor: 'var(--sb-border)',
+                                    color: 'var(--sb-text)',
+                                }}
                                 title="Listen to prompt"
                             >
-                                {isSpeaking ? <VolumeX className="w-4 h-4 text-emerald-400 animate-pulse" /> : <Volume2 className="w-4 h-4" />}
+                                {isSpeaking ? <VolumeX className="w-4 h-4 text-emerald-500 animate-pulse" /> : <Volume2 className="w-4 h-4" />}
                             </button>
                         </div>
                     </div>
 
                     {/* Central Content */}
                     <div className="my-auto text-center px-4">
-                        <div className="text-xs uppercase tracking-wider font-mono text-slate-500 mb-3">
+                        <div className="text-xs uppercase tracking-wider font-mono mb-3" style={{ color: 'var(--sb-muted)' }}>
                             {cardCategory}
                         </div>
-                        <h2 className="text-xl sm:text-2xl font-bold text-white leading-relaxed">
+                        <h2 className="text-xl sm:text-2xl font-display font-bold leading-relaxed" style={{ color: 'var(--sb-text)' }}>
                             {frontContent}
                         </h2>
                     </div>
 
                     {/* Footer Tip */}
-                    <div className="flex items-center justify-between text-xs font-mono text-slate-500 pt-4 border-t border-slate-800/60">
-                        <span className="flex items-center gap-1 text-slate-400">
-                            <Lightbulb className="w-3.5 h-3.5 text-amber-400" />
+                    <div className="flex items-center justify-between text-xs font-mono pt-4 border-t" style={{ borderColor: 'var(--sb-border)', color: 'var(--sb-muted)' }}>
+                        <span className="flex items-center gap-1">
+                            <Lightbulb className="w-3.5 h-3.5 text-amber-500" />
                             Formulate answer in your mind
                         </span>
-                        <span className="flex items-center gap-1 text-emerald-400 font-semibold group">
+                        <span className="flex items-center gap-1 font-semibold group" style={{ color: 'var(--sb-emerald)' }}>
                             <span>Click to reveal answer</span>
                             <RotateCw className="w-3.5 h-3.5 group-hover:rotate-180 transition-transform duration-500" />
                         </span>
@@ -137,21 +155,34 @@ const FlipCard3D = ({
                 {/* ================= BACK FACE (Answer) ================= */}
                 <div
                     aria-hidden={!isFlipped}
-                    className="absolute inset-0 w-full h-full rounded-3xl p-8 flex flex-col justify-between bg-gradient-to-br from-slate-900/95 via-slate-950/80 to-emerald-950/20 border border-emerald-500/40 shadow-[0_10px_40px_rgba(16,185,129,0.15)] backdrop-blur-2xl transition-all"
+                    className="absolute inset-0 w-full h-full rounded-3xl p-8 flex flex-col justify-between border shadow-2xl backdrop-blur-2xl transition-all"
                     style={{
                         backfaceVisibility: 'hidden',
                         WebkitBackfaceVisibility: 'hidden',
                         transform: 'rotateY(180deg)',
+                        backgroundColor: 'var(--sb-surface-elevated)',
+                        borderColor: 'var(--sb-border-strong)',
+                        color: 'var(--sb-text)',
                     }}
                 >
                     {/* Emerald Aurora Glow */}
-                    <div className="absolute bottom-0 left-0 w-44 h-44 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
+                    <div 
+                        className="absolute bottom-0 left-0 w-44 h-44 rounded-full blur-3xl pointer-events-none" 
+                        style={{ backgroundColor: 'rgba(0, 140, 168, 0.08)' }}
+                    />
 
                     {/* Header */}
                     <div className="flex justify-between items-center text-xs font-mono">
-                        <span className="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 flex items-center gap-1.5 shadow-sm font-semibold">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                            SOLUTION / CONCEPT
+                        <span 
+                            className="px-3 py-1 rounded-full border flex items-center gap-1.5 shadow-sm font-semibold"
+                            style={{
+                                backgroundColor: 'var(--sb-control)',
+                                borderColor: 'var(--sb-border)',
+                                color: 'var(--sb-emerald)',
+                            }}
+                        >
+                            <CheckCircle2 className="w-3.5 h-3.5" />
+                            EXPLANATION & ANSWER
                         </span>
 
                         <button
@@ -160,22 +191,27 @@ const FlipCard3D = ({
                                 e.stopPropagation();
                                 onReadCard?.();
                             }}
-                            className="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors"
-                            title="Listen to solution"
+                            className="p-2 rounded-xl transition-colors border"
+                            style={{
+                                backgroundColor: 'var(--sb-control)',
+                                borderColor: 'var(--sb-border)',
+                                color: 'var(--sb-text)',
+                            }}
+                            title="Listen to answer"
                         >
-                            {isSpeaking ? <VolumeX className="w-4 h-4 text-emerald-400 animate-pulse" /> : <Volume2 className="w-4 h-4" />}
+                            {isSpeaking ? <VolumeX className="w-4 h-4 text-emerald-500 animate-pulse" /> : <Volume2 className="w-4 h-4" />}
                         </button>
                     </div>
 
                     {/* Central Content */}
-                    <div className="my-auto text-left px-2 max-h-40 overflow-y-auto custom-scrollbar">
+                    <div className="my-auto text-left px-2 max-h-40 overflow-y-auto custom-scrollbar" style={{ color: 'var(--sb-text)' }}>
                         <MarkdownRenderer content={backContent} />
                     </div>
 
                     {/* Footer Tip */}
-                    <div className="flex items-center justify-between text-xs font-mono text-slate-500 pt-4 border-t border-slate-800/60">
-                        <span className="text-slate-400">Rate your recall below</span>
-                        <span className="text-slate-400 hover:text-white flex items-center gap-1">
+                    <div className="flex items-center justify-between text-xs font-mono pt-4 border-t" style={{ borderColor: 'var(--sb-border)', color: 'var(--sb-muted)' }}>
+                        <span>Rate your recall below</span>
+                        <span className="flex items-center gap-1 font-medium hover:opacity-80 transition-opacity">
                             <RotateCw className="w-3.5 h-3.5" />
                             Click to flip back
                         </span>

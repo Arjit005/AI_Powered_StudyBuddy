@@ -69,12 +69,13 @@ export default function Particles({
                 />
             </bufferGeometry>
             <pointsMaterial
-                size={theme === 'light' ? 0.032 : 0.03}
+                size={theme === 'light' ? 0.04 : 0.038}
                 vertexColors
                 transparent
-                opacity={theme === 'light' ? 0.65 : 0.78}
+                opacity={theme === 'light' ? 0.8 : 0.9}
                 sizeAttenuation
                 depthWrite={false}
+                blending={THREE.AdditiveBlending}
             />
         </points>
     );
