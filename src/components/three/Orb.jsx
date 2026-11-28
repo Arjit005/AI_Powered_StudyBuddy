@@ -60,9 +60,9 @@ export default function Orb({
             <mesh ref={innerGemRef}>
                 <octahedronGeometry args={[0.72, 2]} />
                 <meshStandardMaterial
-                    color={isLight ? '#008ca8' : '#00e5ff'}
-                    emissive={isLight ? '#007088' : '#00b4cc'}
-                    emissiveIntensity={isLight ? 0.95 : 1.4}
+                    color={isLight ? '#4f46e5' : '#818cf8'}
+                    emissive={isLight ? '#4338ca' : '#6366f1'}
+                    emissiveIntensity={isLight ? 1.1 : 1.5}
                     roughness={0.1}
                     metalness={0.8}
                     wireframe={false}
@@ -73,17 +73,17 @@ export default function Orb({
             <mesh ref={coreRef}>
                 <sphereGeometry args={[1.24, 64, 64]} />
                 <meshPhysicalMaterial
-                    color={isLight ? '#faf8f3' : '#14121a'}
-                    emissive={isLight ? '#008ca8' : '#e2c185'}
-                    emissiveIntensity={isLight ? 0.18 : 0.32}
-                    roughness={isLight ? 0.04 : 0.08}
+                    color={isLight ? '#ffffff' : '#0f172a'}
+                    emissive={isLight ? '#6366f1' : '#38bdf8'}
+                    emissiveIntensity={isLight ? 0.2 : 0.35}
+                    roughness={isLight ? 0.05 : 0.08}
                     metalness={isLight ? 0.05 : 0.25}
                     clearcoat={1.0}
                     clearcoatRoughness={0.03}
-                    transmission={isLight ? 0.88 : 0.72}
+                    transmission={isLight ? 0.9 : 0.75}
                     thickness={2.4}
                     ior={1.52}
-                    attenuationColor={isLight ? '#008ca8' : '#ff2e7e'}
+                    attenuationColor={isLight ? '#38bdf8' : '#818cf8'}
                     attenuationDistance={1.4}
                     transparent
                     opacity={0.96}
@@ -94,12 +94,12 @@ export default function Orb({
             <mesh ref={wireRef}>
                 <icosahedronGeometry args={[1, 1]} />
                 <meshStandardMaterial
-                    color={isLight ? '#8c6221' : '#00e5ff'}
-                    emissive={isLight ? '#8c6221' : '#00e5ff'}
-                    emissiveIntensity={isLight ? 0.2 : 0.4}
+                    color={isLight ? '#6366f1' : '#38bdf8'}
+                    emissive={isLight ? '#6366f1' : '#38bdf8'}
+                    emissiveIntensity={isLight ? 0.35 : 0.55}
                     wireframe
                     transparent
-                    opacity={isLight ? 0.45 : 0.55}
+                    opacity={isLight ? 0.5 : 0.65}
                 />
             </mesh>
 
@@ -107,23 +107,23 @@ export default function Orb({
             <mesh ref={outerRingRef} rotation={[Math.PI / 2 - 0.38, 0.22, 0]}>
                 <torusGeometry args={[2.28, 0.024, 24, 160]} />
                 <meshStandardMaterial
-                    color={isLight ? '#059669' : '#c6ff3d'}
-                    emissive={isLight ? '#059669' : '#c6ff3d'}
-                    emissiveIntensity={isLight ? 0.85 : 1.3}
+                    color={isLight ? '#10b981' : '#34d399'}
+                    emissive={isLight ? '#10b981' : '#34d399'}
+                    emissiveIntensity={isLight ? 0.95 : 1.4}
                     roughness={0.2}
                     metalness={0.6}
                 />
             </mesh>
 
-            {/* Counter-tilted secondary luxury bronze/cyan ring */}
+            {/* Counter-tilted secondary luxury indigo/cyan ring */}
             <mesh ref={innerRingRef} rotation={[Math.PI / 2 + 0.32, -0.35, 0]}>
                 <torusGeometry args={[2.58, 0.012, 16, 140]} />
                 <meshStandardMaterial
-                    color={isLight ? '#8c6221' : '#ff2e7e'}
-                    emissive={isLight ? '#8c6221' : '#ff2e7e'}
-                    emissiveIntensity={isLight ? 0.4 : 0.7}
+                    color={isLight ? '#6366f1' : '#818cf8'}
+                    emissive={isLight ? '#6366f1' : '#818cf8'}
+                    emissiveIntensity={isLight ? 0.6 : 0.9}
                     transparent
-                    opacity={0.8}
+                    opacity={0.85}
                 />
             </mesh>
         </group>

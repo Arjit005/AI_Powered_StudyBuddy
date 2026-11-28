@@ -39,22 +39,22 @@ export default function Toroid({
             <mesh ref={knotRef}>
                 <torusKnotGeometry args={[1.05, 0.28 + morph * 0.09, 180, 28, 2, 3]} />
                 <meshPhysicalMaterial
-                    color={isLight ? '#8c6221' : '#e2c185'}
-                    emissive={isLight ? '#005e73' : '#0b3b49'}
-                    emissiveIntensity={0.28}
-                    metalness={0.82}
-                    roughness={0.16}
+                    color={isLight ? '#4f46e5' : '#818cf8'}
+                    emissive={isLight ? '#0284c7' : '#38bdf8'}
+                    emissiveIntensity={0.4}
+                    metalness={0.85}
+                    roughness={0.14}
                     clearcoat={1}
-                    clearcoatRoughness={0.08}
+                    clearcoatRoughness={0.06}
                 />
             </mesh>
 
             <mesh ref={haloRef} rotation={[Math.PI / 3, 0.2, 0]}>
                 <torusGeometry args={[2.15, 0.015, 16, 120]} />
                 <meshBasicMaterial
-                    color={isLight ? '#008ca8' : '#00e5ff'}
+                    color={isLight ? '#6366f1' : '#38bdf8'}
                     transparent
-                    opacity={0.55}
+                    opacity={0.65}
                 />
             </mesh>
         </group>

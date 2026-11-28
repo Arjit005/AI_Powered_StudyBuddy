@@ -116,40 +116,34 @@ export default function Hero({
                     {/* Left Copy Column */}
                     <div className="lg:col-span-6 text-left">
                         <div
-                            className="hero-fade-up inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border text-[11px] font-mono font-semibold uppercase tracking-[0.18em] mb-6"
+                            className="hero-fade-up inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border text-[11px] font-mono font-semibold uppercase tracking-[0.16em] mb-6 shadow-sm"
                             style={{
                                 backgroundColor: 'var(--sb-surface)',
-                                borderColor: 'var(--sb-border)',
-                                color: 'var(--sb-gold)',
+                                borderColor: 'var(--sb-border-strong)',
+                                color: 'var(--sb-indigo)',
                                 boxShadow: 'var(--sb-highlight)',
                             }}
                         >
-                            <span className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--sb-emerald)' }} />
-                            <span>YOUR AI STUDY BUDDY</span>
+                            <span className="w-2 h-2 rounded-full animate-ping" style={{ backgroundColor: 'var(--sb-emerald)' }} />
+                            <span>NEXT-GEN AI STUDY COPILOT</span>
                         </div>
 
-                        {/* Giant 4-line headline */}
+                        {/* Crisp, Modern AI Headline */}
                         <h1
-                            className="font-display font-extrabold text-5xl sm:text-6xl xl:text-[4.5rem] leading-[1.02] tracking-tight mb-6"
+                            className="font-display font-extrabold text-4xl sm:text-6xl xl:text-[4.25rem] leading-[1.08] tracking-tight mb-6"
                             style={{ color: 'var(--sb-text)' }}
                         >
                             <span className="block overflow-hidden">
-                                <span className="hero-line-inner block">Study</span>
+                                <span className="hero-line-inner block">Supercharge Your Mind</span>
                             </span>
                             <span className="block overflow-hidden">
                                 <span className="hero-line-inner block">
-                                    with a{' '}
-                                    <span className="font-serif-italic font-normal text-[1.14em]" style={{ color: 'var(--sb-gold)' }}>
-                                        mind
-                                    </span>
+                                    With <span className="hero-gradient-text">Interactive 3D</span>
                                 </span>
                             </span>
                             <span className="block overflow-hidden">
-                                <span className="hero-line-inner block text-outline-hero">that orbits</span>
-                            </span>
-                            <span className="block overflow-hidden">
                                 <span className="hero-line-inner block">
-                                    yours<span style={{ color: 'var(--sb-cyan)' }}>.</span>
+                                    AI Learning<span style={{ color: 'var(--sb-cyan)' }}>.</span>
                                 </span>
                             </span>
                         </h1>
@@ -158,7 +152,7 @@ export default function Hero({
                             className="hero-fade-up text-base sm:text-lg max-w-xl mb-6 leading-relaxed"
                             style={{ color: 'var(--sb-text-secondary)' }}
                         >
-                            Turn dense lectures into clear conversations, 3D flashcards, quick quizzes, and visual mind maps — all in one calm Study Lab.
+                            Turn dense notes and lectures into active 3D flashcards, rapid quizzes, real-time voice discussions, and living visual maps — built for deep mastery.
                         </p>
 
                         {/* Active 3D Study Caption */}

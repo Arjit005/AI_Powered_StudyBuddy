@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Zap, CheckCircle2, XCircle, Award, RotateCcw, Save, Check } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import PageHeader from '../components/PageHeader';
 import { apiRequest } from '../config/apiClient';
 import MarkdownRenderer from '../components/MarkdownRenderer';
 import { usePersistentArtifact } from '../hooks/usePersistentArtifact';
@@ -229,10 +230,26 @@ const Quiz = () => {
                     </div>
                 )}
 
-                {/* Generator Form */}
+                {/* Generator Form with 3D Motion */}
                 {!quiz && (
-                    <div className="glass-panel p-8 rounded-3xl max-w-lg mx-auto border border-white/10 shadow-2xl text-center">
-                        <label className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-3">
+                    <div 
+                        className="p-8 rounded-3xl max-w-lg mx-auto border shadow-2xl text-center card-motion-3d relative overflow-hidden backdrop-blur-xl"
+                        style={{
+                            backgroundColor: 'var(--sb-surface)',
+                            borderColor: 'var(--sb-border-strong)',
+                            boxShadow: 'var(--sb-shadow), var(--sb-highlight)',
+                        }}
+                    >
+                        <div className="w-12 h-12 rounded-2xl mx-auto mb-4 flex items-center justify-center border float-slow"
+                            style={{
+                                backgroundColor: 'var(--sb-control)',
+                                borderColor: 'var(--sb-border-strong)',
+                                color: 'var(--sb-indigo)',
+                            }}
+                        >
+                            <Zap className="w-6 h-6 text-indigo-500 animate-pulse" />
+                        </div>
+                        <label className="block text-xs font-mono uppercase tracking-wider mb-3 font-semibold" style={{ color: 'var(--sb-muted)' }}>
                             Enter Subject or Topic
                         </label>
                         <input
@@ -247,11 +264,11 @@ const Quiz = () => {
                         <button
                             onClick={generateQuiz}
                             disabled={loading || !topic.trim()}
-                            className="w-full py-3.5 px-4 rounded-xl font-semibold text-sm bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 hover:brightness-110 active:scale-95 transition-all shadow-[0_0_25px_rgba(16,185,129,0.3)] disabled:opacity-40"
+                            className="sb-cta-btn w-full py-3.5 px-4 rounded-xl font-bold text-sm transition-all duration-200 cursor-pointer disabled:opacity-40"
                         >
                             {loading ? (
                                 <span className="flex items-center justify-center gap-2">
-                                    <div className="w-4 h-4 border-2 border-slate-950 border-t-transparent rounded-full animate-spin" />
+                                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
                                     Synthesizing Quiz Questions...
                                 </span>
                             ) : (
@@ -266,24 +283,44 @@ const Quiz = () => {
                 {/* Active Quiz Card */}
                 {quiz && quiz.questions && (
                     <div className="space-y-6">
-                        {/* Quiz Progress & Stats */}
-                        <div className="glass-panel p-4 rounded-2xl flex items-center justify-between">
-                            <div className="flex items-center gap-2">
-                                <span className="text-xs font-mono text-emerald-400 font-bold uppercase">{topic}</span>
-                                <span className="text-xs text-slate-500">•</span>
-                                <span className="text-xs font-mono text-slate-400">{quiz.questions.length} Questions</span>
+                        {/* Animated Liquid Progress Bar & Stats */}
+                        <div 
+                            className="p-4 rounded-2xl flex flex-col gap-3 border backdrop-blur-xl transition-all"
+                            style={{
+                                backgroundColor: 'var(--sb-surface)',
+                                borderColor: 'var(--sb-border)',
+                            }}
+                        >
+                            <div className="flex items-center justify-between">
+                                <div className="flex items-center gap-2">
+                                    <span className="text-xs font-mono font-bold uppercase" style={{ color: 'var(--sb-indigo)' }}>{topic}</span>
+                                    <span className="text-xs" style={{ color: 'var(--sb-muted)' }}>•</span>
+                                    <span className="text-xs font-mono" style={{ color: 'var(--sb-muted)' }}>{quiz.questions.length} Questions</span>
+                                </div>
+                                <button
+                                    onClick={() => {
+                                        setQuiz(null);
+                                        setTopic('');
+                                        setAnswers({});
+                                        setSubmitted(false);
+                                    }}
+                                    className="text-xs font-mono flex items-center gap-1.5 transition-colors hover:opacity-80 cursor-pointer"
+                                    style={{ color: 'var(--sb-muted)' }}
+                                >
+                                    <RotateCcw className="w-3.5 h-3.5" /> New Quiz
+                                </button>
                             </div>
-                            <button
-                                onClick={() => {
-                                    setQuiz(null);
-                                    setTopic('');
-                                    setAnswers({});
-                                    setSubmitted(false);
-                                }}
-                                className="text-xs font-mono text-slate-400 hover:text-white flex items-center gap-1.5"
-                            >
-                                <RotateCcw className="w-3.5 h-3.5" /> New Quiz
-                            </button>
+
+                            {/* Liquid Progress Bar */}
+                            <div className="w-full h-2 rounded-full overflow-hidden" style={{ backgroundColor: 'var(--sb-control)' }}>
+                                <div 
+                                    className="h-full rounded-full transition-all duration-500 ease-out"
+                                    style={{
+                                        width: `${(Object.keys(answers).length / quiz.questions.length) * 100}%`,
+                                        background: 'linear-gradient(90deg, #6366f1 0%, #38bdf8 50%, #10b981 100%)',
+                                    }}
+                                />
+                            </div>
                         </div>
 
                         {/* Questions List */}
@@ -293,12 +330,26 @@ const Quiz = () => {
                                 const selectedOption = answers[idx];
                                 const norm = (val) => String(val || '').trim().toLowerCase();
                                 return (
-                                    <div key={idx} className="glass-panel p-6 rounded-3xl border border-white/5 space-y-4">
+                                    <div 
+                                        key={idx} 
+                                        className="p-6 sm:p-7 rounded-3xl border space-y-4 card-motion-3d backdrop-blur-xl"
+                                        style={{
+                                            backgroundColor: 'var(--sb-surface)',
+                                            borderColor: 'var(--sb-border)',
+                                        }}
+                                    >
                                         <div className="flex items-start gap-3">
-                                            <span className="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-400 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                                            <span 
+                                                className="w-7 h-7 rounded-lg font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 border"
+                                                style={{
+                                                    backgroundColor: 'var(--sb-control)',
+                                                    borderColor: 'var(--sb-border-strong)',
+                                                    color: 'var(--sb-indigo)',
+                                                }}
+                                            >
                                                 {idx + 1}
                                             </span>
-                                            <h3 className="text-base font-semibold text-white leading-relaxed">
+                                            <h3 className="text-base font-bold leading-relaxed" style={{ color: 'var(--sb-text)' }}>
                                                 {q.question}
                                             </h3>
                                         </div>
@@ -309,14 +360,14 @@ const Quiz = () => {
                                                 const isThisCorrect = submitted && norm(option) === norm(correctAnswer);
                                                 const isThisWrong = submitted && isSelected && norm(option) !== norm(correctAnswer);
 
-                                                let btnStyle = "glass-input text-slate-300 hover:bg-slate-800/60";
+                                                let btnStyle = "border-[var(--sb-border)] hover:border-[var(--sb-border-strong)] hover:translate-x-1.5";
                                                 if (isSelected && !submitted) {
-                                                    btnStyle = "bg-emerald-500/20 border-emerald-500 text-emerald-300 shadow-[0_0_15px_rgba(16,185,129,0.2)]";
+                                                    btnStyle = "border-indigo-500 bg-indigo-500/15 text-indigo-400 font-semibold shadow-[0_0_15px_rgba(99,102,241,0.25)] translate-x-1";
                                                 }
                                                 if (isThisCorrect) {
-                                                    btnStyle = "bg-emerald-950/80 border-emerald-500 text-emerald-300 shadow-[0_0_15px_rgba(16,185,129,0.3)]";
+                                                    btnStyle = "border-emerald-500 bg-emerald-500/20 text-emerald-400 font-semibold shadow-[0_0_15px_rgba(16,185,129,0.3)]";
                                                 } else if (isThisWrong) {
-                                                    btnStyle = "bg-rose-950/80 border-rose-600 text-rose-300";
+                                                    btnStyle = "border-rose-500 bg-rose-500/20 text-rose-400 font-semibold";
                                                 }
 
                                                 return (
@@ -324,19 +375,30 @@ const Quiz = () => {
                                                         key={optIdx}
                                                         onClick={() => handleSelect(idx, option)}
                                                         disabled={submitted}
-                                                        className={`p-3.5 rounded-xl text-left text-sm font-mono transition-all flex items-center justify-between border ${btnStyle}`}
+                                                        className={`p-4 rounded-xl text-left text-sm font-mono transition-all duration-200 flex items-center justify-between border cursor-pointer ${btnStyle}`}
+                                                        style={{
+                                                            backgroundColor: isSelected || isThisCorrect || isThisWrong ? undefined : 'var(--sb-surface-solid)',
+                                                            color: isSelected || isThisCorrect || isThisWrong ? undefined : 'var(--sb-text)',
+                                                        }}
                                                     >
                                                         <span>{option}</span>
-                                                        {isThisCorrect && <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />}
-                                                        {isThisWrong && <XCircle className="w-4 h-4 text-rose-400 shrink-0" />}
+                                                        {isThisCorrect && <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />}
+                                                        {isThisWrong && <XCircle className="w-4 h-4 text-rose-500 shrink-0" />}
                                                     </button>
                                                 );
                                             })}
                                         </div>
 
                                         {submitted && q.explanation && (
-                                            <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-xs text-slate-300 font-sans">
-                                                <span className="text-emerald-400 font-bold block mb-1">Explanation: </span>
+                                            <div 
+                                                className="p-4 rounded-xl border text-xs font-sans leading-relaxed"
+                                                style={{
+                                                    backgroundColor: 'var(--sb-control)',
+                                                    borderColor: 'var(--sb-border)',
+                                                    color: 'var(--sb-text-secondary)',
+                                                }}
+                                            >
+                                                <span className="font-bold block mb-1 text-emerald-500">Explanation: </span>
                                                 <MarkdownRenderer content={q.explanation} />
                                             </div>
                                         )}
@@ -346,16 +408,23 @@ const Quiz = () => {
                         </div>
 
                         {/* Submission Bar / Results */}
-                        <div className="sticky bottom-6 glass-panel-glow p-5 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div 
+                            className="sticky bottom-6 p-5 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4 border shadow-2xl backdrop-blur-2xl"
+                            style={{
+                                backgroundColor: 'var(--sb-surface-elevated)',
+                                borderColor: 'var(--sb-border-strong)',
+                                boxShadow: 'var(--sb-shadow), var(--sb-highlight)',
+                            }}
+                        >
                             {!submitted ? (
                                 <>
-                                    <div className="text-xs font-mono text-slate-400">
-                                        Answered: <span className="text-emerald-400 font-bold">{Object.keys(answers).length}</span> of {quiz.questions.length}
+                                    <div className="text-xs font-mono" style={{ color: 'var(--sb-muted)' }}>
+                                        Answered: <span className="font-bold" style={{ color: 'var(--sb-indigo)' }}>{Object.keys(answers).length}</span> of {quiz.questions.length}
                                     </div>
                                     <button
                                         onClick={handleSubmitQuiz}
                                         disabled={Object.keys(answers).length === 0}
-                                        className="w-full sm:w-auto px-8 py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 hover:brightness-110 active:scale-95 transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)] disabled:opacity-40"
+                                        className="sb-cta-btn w-full sm:w-auto px-8 py-3 rounded-xl font-bold text-sm transition-all duration-200 cursor-pointer disabled:opacity-40"
                                     >
                                         Submit & Calculate Score
                                     </button>
@@ -363,12 +432,14 @@ const Quiz = () => {
                             ) : (
                                 <>
                                     <div className="flex items-center gap-3">
-                                        <Award className="w-6 h-6 text-amber-400" />
+                                        <div className="w-10 h-10 rounded-xl flex items-center justify-center border" style={{ backgroundColor: 'var(--sb-control)', borderColor: 'var(--sb-border-strong)' }}>
+                                            <Award className="w-5 h-5 text-amber-500 animate-bounce" />
+                                        </div>
                                         <div>
-                                            <div className="text-sm font-bold text-white">
+                                            <div className="text-base font-display font-extrabold" style={{ color: 'var(--sb-text)' }}>
                                                 Final Score: {calculateScore()} / {quiz.questions.length} ({quiz.questions.length > 0 ? Math.round((calculateScore() / quiz.questions.length) * 100) : 0}%)
                                             </div>
-                                            <div className="text-xs font-mono text-slate-400">
+                                            <div className="text-xs font-mono" style={{ color: 'var(--sb-muted)' }}>
                                                 {activityLogged === true ? 'Activity logged to your study dashboard.' : activityLogged === false ? 'Assessment complete (activity sync unavailable).' : 'Assessment complete.'}
                                             </div>
                                         </div>
@@ -377,10 +448,15 @@ const Quiz = () => {
                                         <button
                                             onClick={handleSaveQuiz}
                                             disabled={saving}
-                                            className="px-5 py-2.5 rounded-xl font-mono text-xs bg-slate-900 border border-slate-700 hover:border-emerald-500 text-emerald-400 flex items-center justify-center gap-1.5 transition-all disabled:opacity-50"
+                                            className="px-5 py-2.5 rounded-xl font-mono text-xs border font-semibold flex items-center justify-center gap-1.5 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer disabled:opacity-50"
+                                            style={{
+                                                backgroundColor: 'var(--sb-surface)',
+                                                borderColor: 'var(--sb-border)',
+                                                color: 'var(--sb-text)',
+                                            }}
                                             title="Save Quiz & answers to Library"
                                         >
-                                            {savedSuccess ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Save className="w-3.5 h-3.5" />}
+                                            {savedSuccess ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Save className="w-3.5 h-3.5" />}
                                             <span>{savedSuccess ? 'Saved' : saving ? 'Saving...' : 'Save Quiz'}</span>
                                         </button>
                                         <button
@@ -393,7 +469,7 @@ const Quiz = () => {
                                                 setActivityLogged(false);
                                             }}
                                             disabled={saving}
-                                            className="flex-1 sm:flex-initial px-6 py-2.5 rounded-xl font-mono text-xs bg-emerald-500/20 border border-emerald-500/40 hover:bg-emerald-500/30 text-emerald-300 transition-all text-center disabled:opacity-50"
+                                            className="sb-cta-btn flex-1 sm:flex-initial px-6 py-2.5 rounded-xl font-mono text-xs font-bold text-center cursor-pointer disabled:opacity-50"
                                         >
                                             Practice Another Topic
                                         </button>

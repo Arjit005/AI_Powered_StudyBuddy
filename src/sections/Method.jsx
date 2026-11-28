@@ -29,7 +29,7 @@ export default function Method({ reducedMotion = false }) {
                             style={{ color: 'var(--sb-text)' }}
                         >
                             From{' '}
-                            <span className="font-serif-italic font-normal text-[1.12em]" style={{ color: 'var(--sb-cyan)' }}>
+                            <span className="hero-gradient-text font-black">
                                 confused
                             </span>{' '}
                             to confident in three moves.

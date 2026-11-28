@@ -322,13 +322,18 @@ const ChatInterface = () => {
         if (!textToSend || isLoading) return;
 
         const originatingConvId = activeConvIdRef.current;
+        let streamConvId = originatingConvId;
         const thisSendGen = ++sendGenerationRef.current;
         const clearKey = originatingConvId || 'current';
 
         const isStillCurrentConv = () => {
+            const currentConv = activeConvIdRef.current;
+            const matchesConv =
+                currentConv === originatingConvId ||
+                (Boolean(streamConvId) && currentConv === streamConvId);
             return (
                 thisSendGen === sendGenerationRef.current &&
-                originatingConvId === activeConvIdRef.current &&
+                matchesConv &&
                 !invalidatedConvsRef.current.has(clearKey)
             );
         };
@@ -352,7 +357,7 @@ const ChatInterface = () => {
             let accumulatedText = '';
             let streamCitations = [];
             const streamMsgId = 'stream-' + Date.now();
-            let streamConvId = originatingConvId;
+            streamConvId = originatingConvId;
 
             // Smooth Human-Reading Typewriter Queue
             let targetText = '';
@@ -834,12 +839,12 @@ const ChatInterface = () => {
                                                     </div>
                                                 )}
 
-                                                <div className={`relative group transition-all text-sm leading-relaxed ${
+                                                <div className={`relative group transition-all text-sm leading-relaxed card-motion-3d ${
                                                     msg.role === 'user'
-                                                        ? 'ml-auto max-w-[52ch] rounded-2xl p-4 sm:p-5 bg-emerald-500/15 border border-emerald-500/30 text-white rounded-br-none shadow-[0_4px_20px_rgba(16,185,129,0.2)]'
+                                                        ? 'ml-auto max-w-[52ch] rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-indigo-600 via-indigo-500 to-sky-500 text-white rounded-br-none shadow-[0_4px_20px_rgba(99,102,241,0.25)]'
                                                         : msg.isError
                                                         ? 'max-w-[90%] sm:max-w-[85%] rounded-2xl p-4 sm:p-5 bg-rose-950/40 border border-rose-800/60 text-rose-200 rounded-bl-none'
-                                                        : 'max-w-[90%] sm:max-w-[85%] rounded-2xl p-4 sm:p-5 bg-[#131b2e]/90 border border-white/10 text-slate-200 rounded-bl-none shadow-md backdrop-blur-md'
+                                                        : 'max-w-[90%] sm:max-w-[85%] rounded-2xl p-4 sm:p-5 glass-panel text-[var(--sb-text)] rounded-bl-none shadow-md backdrop-blur-md'
                                                 }`}>
                                                     <button
                                                         onClick={() => handleCopy(msg.content, idx)}
@@ -920,7 +925,12 @@ const ChatInterface = () => {
                                             key={i}
                                             type="button"
                                             onClick={() => setInput(prompt)}
-                                            className="px-3 py-1 rounded-full bg-slate-900 hover:bg-emerald-950/70 border border-white/15 hover:border-emerald-500/50 text-slate-300 hover:text-white shrink-0 transition-all font-mono text-xs max-w-[42ch] truncate cursor-pointer"
+                                            className="px-3 py-1.5 rounded-full border text-xs font-mono font-medium shrink-0 transition-all duration-200 hover:scale-105 active:scale-95 max-w-[42ch] truncate cursor-pointer hover:border-indigo-400"
+                                            style={{
+                                                backgroundColor: 'var(--sb-surface)',
+                                                borderColor: 'var(--sb-border)',
+                                                color: 'var(--sb-text)',
+                                            }}
                                             title={prompt}
                                         >
                                             {prompt}

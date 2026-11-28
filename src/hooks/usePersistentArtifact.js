@@ -98,7 +98,7 @@ export function usePersistentArtifact({ sessionId, kind, initial = null, schemaV
 
     // Save helper to server with optimistic revision
     const persistToServer = useCallback(async (payloadToSave, currentRevision) => {
-        if (!sessionId) return;
+        if (!sessionId || sessionId === 'default_session') return;
         setStatus('saving');
 
         try {
@@ -192,7 +192,7 @@ export function usePersistentArtifact({ sessionId, kind, initial = null, schemaV
         let isCancelled = false;
 
         const reconcile = async () => {
-            if (!sessionId) {
+            if (!sessionId || sessionId === 'default_session') {
                 setIsHydrated(true);
                 return;
             }

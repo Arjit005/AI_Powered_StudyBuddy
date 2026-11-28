@@ -94,7 +94,7 @@ const StudyTimer = () => {
     return (
         <div className="py-16 min-h-screen flex flex-col items-center justify-center">
             <div className="max-w-md w-full px-4">
-                <div className="glass-panel-glow rounded-3xl p-8 sm:p-10 text-center relative overflow-hidden border border-emerald-500/30 shadow-2xl">
+                <div className="glass-panel-glow rounded-3xl p-8 sm:p-10 text-center relative overflow-hidden border shadow-2xl card-motion-3d">
                     {/* Top Progress bar */}
                     <div className="absolute top-0 left-0 w-full h-1.5 bg-slate-800">
                         <div

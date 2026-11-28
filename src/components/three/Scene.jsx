@@ -111,12 +111,12 @@ export default function Scene({
             gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
             style={{ width: '100%', height: '100%', cursor: 'grab' }}
         >
-            <ambientLight intensity={isLight ? 1.4 : 0.9} />
-            <directionalLight position={[6, 8, 6]} intensity={isLight ? 3.4 : 2.8} color="#fffcf5" castShadow />
-            <directionalLight position={[-6, -4, -4]} intensity={isLight ? 1.2 : 1.6} color={isLight ? '#008ca8' : '#00e5ff'} />
-            <pointLight position={[-4, -3, 3]} intensity={isLight ? 3.6 : 3.2} color={isLight ? '#8c6221' : '#e2c185'} distance={16} />
-            <pointLight position={[4, 2, -2]} intensity={isLight ? 3.2 : 3.0} color={isLight ? '#008ca8' : '#00e5ff'} distance={16} />
-            <pointLight position={[0, 5, -3]} intensity={isLight ? 2.4 : 2.2} color={isLight ? '#059669' : '#c6ff3d'} distance={14} />
+            <ambientLight intensity={isLight ? 1.6 : 1.1} />
+            <directionalLight position={[6, 8, 6]} intensity={isLight ? 3.6 : 3.0} color="#ffffff" />
+            <directionalLight position={[-6, -4, -4]} intensity={isLight ? 1.5 : 2.0} color={isLight ? '#0284c7' : '#38bdf8'} />
+            <pointLight position={[-4, -3, 3]} intensity={isLight ? 4.0 : 3.8} color={isLight ? '#6366f1' : '#818cf8'} distance={18} />
+            <pointLight position={[4, 2, -2]} intensity={isLight ? 3.8 : 3.4} color={isLight ? '#0284c7' : '#38bdf8'} distance={18} />
+            <pointLight position={[0, 5, -3]} intensity={isLight ? 2.8 : 2.6} color={isLight ? '#10b981' : '#34d399'} distance={16} />
 
             <InteractiveRig
                 mouseRef={mouseRef}

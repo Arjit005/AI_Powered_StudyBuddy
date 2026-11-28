@@ -297,7 +297,7 @@ const MermaidViewer = ({ chart, title = "Architecture Diagram" }) => {
                         const { svg } = await mermaid.render(id, repaired);
                         if (!isCancelled) {
                             const sanitized = sanitizeSvg(svg);
-                            setSvgState({ chart, svg: sanitized || '', error: sanitized ? null : 'Diagram could not be verified safely.' });
+                            setSvgState({ chart, svg: sanitized || '', error: sanitized ? null : 'Diagram sanitization failed or produced invalid SVG.' });
                         }
                         return;
                     }
@@ -306,7 +306,7 @@ const MermaidViewer = ({ chart, title = "Architecture Diagram" }) => {
                     if (!isCancelled) {
                         const sanitized = sanitizeSvg(svg);
                         if (!sanitized) {
-                            setSvgState({ chart, svg: '', error: 'Diagram could not be verified safely.' });
+                            setSvgState({ chart, svg: '', error: 'Diagram sanitization failed or produced invalid SVG.' });
                         } else {
                             setSvgState({ chart, svg: sanitized, error: null });
                         }

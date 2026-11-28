@@ -73,12 +73,12 @@ export default function Lattice({
         <instancedMesh ref={meshRef} args={[null, null, instances.length]}>
             <octahedronGeometry args={[1, 0]} />
             <meshPhysicalMaterial
-                color={isLight ? '#221f1c' : '#e2c185'}
-                emissive={isLight ? '#8c6221' : '#006d84'}
-                emissiveIntensity={isLight ? 0.15 : 0.24}
-                metalness={0.78}
-                roughness={0.18}
-                clearcoat={0.9}
+                color={isLight ? '#4f46e5' : '#818cf8'}
+                emissive={isLight ? '#38bdf8' : '#6366f1'}
+                emissiveIntensity={isLight ? 0.35 : 0.5}
+                metalness={0.7}
+                roughness={0.15}
+                clearcoat={1}
             />
         </instancedMesh>
     );

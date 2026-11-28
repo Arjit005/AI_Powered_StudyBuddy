@@ -61,7 +61,7 @@ export default function CTA({ reducedMotion = false, isLoggedIn = false }) {
 
                         <h2 className="font-display font-extrabold text-4xl sm:text-6xl tracking-tight leading-[1.06] text-white">
                             Your next exam just got a{' '}
-                            <span className="font-serif-italic font-normal text-[1.1em]" style={{ color: '#00e5ff' }}>
+                            <span className="hero-gradient-text font-black">
                                 study buddy.
                             </span>
                         </h2>

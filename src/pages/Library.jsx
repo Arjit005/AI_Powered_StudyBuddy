@@ -276,7 +276,7 @@ export default function Library() {
             <div
               key={item.id}
               onClick={() => handleOpenItem(item)}
-              className="glass-panel p-5 rounded-2xl border border-white/10 hover:border-emerald-500/40 hover:shadow-xl hover:shadow-emerald-950/40 transition-all cursor-pointer flex flex-col justify-between group"
+              className="glass-panel p-5 rounded-2xl border card-motion-3d cursor-pointer flex flex-col justify-between group"
             >
               <div>
                 <div className="flex items-start justify-between gap-2 mb-3">

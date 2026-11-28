@@ -36,16 +36,16 @@ export default function Navbar({ theme, toggleTheme, isLoggedIn, onOpenDrawer })
                 {/* Brand Lockup */}
                 <Link to="/" className="flex items-center gap-2.5 group">
                     <span
-                        className="w-8 h-8 rounded-xl flex items-center justify-center border transition-transform duration-300 group-hover:scale-105"
+                        className="w-9 h-9 rounded-xl flex items-center justify-center border transition-all duration-300 group-hover:scale-105 group-hover:shadow-md shadow-indigo-500/20"
                         style={{
-                            background: 'var(--sb-gold-soft)',
-                            borderColor: 'var(--sb-gold-border)',
+                            background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(56, 189, 248, 0.15) 100%)',
+                            borderColor: 'var(--sb-border-strong)',
                         }}
                     >
-                        <Sparkles className="w-4 h-4" style={{ color: 'var(--sb-gold)' }} />
+                        <Sparkles className="w-4 h-4 text-indigo-500 dark:text-indigo-400 group-hover:rotate-12 transition-transform duration-300" />
                     </span>
-                    <span className="font-display font-extrabold text-lg sm:text-xl tracking-tight" style={{ color: 'var(--sb-text)' }}>
-                        Study<span className="font-serif-italic font-normal text-2xl ml-0.5" style={{ color: 'var(--sb-gold)' }}>Buddy</span>
+                    <span className="font-display font-extrabold text-xl tracking-tight" style={{ color: 'var(--sb-text)' }}>
+                        Study<span className="hero-gradient-text ml-0.5">Buddy</span>
                     </span>
                 </Link>
 

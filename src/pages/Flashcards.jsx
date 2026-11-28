@@ -347,74 +347,117 @@ const Flashcards = () => {
                     </div>
                 </div>
 
-                {/* Main Flashcard Container with ReactBits 3D Perspective */}
-                <div className="max-w-xl mx-auto">
-                    <FlipCard3D
-                        frontContent={activeCardData.front}
-                        backContent={activeCardData.back}
-                        isFlipped={isFlipped}
-                        onFlip={() => setIsFlipped(!isFlipped)}
-                        cardCategory={topic || 'Core Concept'}
-                        currentRating={currentRating}
-                        onReadCard={handleReadCard}
-                        isSpeaking={isSpeaking}
+                {/* Main Flashcard Container with Real 3D Layered Deck Depth */}
+                <div className="max-w-xl mx-auto relative perspective-[1200px]">
+                    {/* Background Depth Card 2 (Layered 3D effect) */}
+                    <div 
+                        className="absolute inset-0 rounded-3xl border opacity-30 pointer-events-none transition-transform duration-500 hidden sm:block shadow-lg"
+                        style={{
+                            backgroundColor: 'var(--sb-surface-solid)',
+                            borderColor: 'var(--sb-border)',
+                            transform: 'translateY(16px) scale(0.92) translateZ(-40px)',
+                            filter: 'blur(0.5px)',
+                        }}
+                    />
+                    {/* Background Depth Card 1 (Layered 3D effect) */}
+                    <div 
+                        className="absolute inset-0 rounded-3xl border opacity-60 pointer-events-none transition-transform duration-500 hidden sm:block shadow-md"
+                        style={{
+                            backgroundColor: 'var(--sb-surface-solid)',
+                            borderColor: 'var(--sb-border)',
+                            transform: 'translateY(8px) scale(0.96) translateZ(-20px)',
+                        }}
                     />
 
-                    {/* Active Recall Self-Rating Buttons */}
+                    {/* Active Foreground 3D Card */}
+                    <div className="relative z-10">
+                        <FlipCard3D
+                            frontContent={activeCardData.front}
+                            backContent={activeCardData.back}
+                            isFlipped={isFlipped}
+                            onFlip={() => setIsFlipped(!isFlipped)}
+                            cardCategory={topic || 'Core Concept'}
+                            currentRating={currentRating}
+                            onReadCard={handleReadCard}
+                            isSpeaking={isSpeaking}
+                        />
+                    </div>
+
+                    {/* Active Recall Self-Rating Buttons with Spring Physics */}
                     {!isFlipped && (
-                        <div className="text-[11px] font-mono text-slate-500 text-center mt-3">
-                            Flip card to reveal answer before rating recall
+                        <div className="text-[11px] font-mono text-center mt-3 animate-pulse" style={{ color: 'var(--sb-muted)' }}>
+                            Click or press Space to flip card & reveal answer
                         </div>
                     )}
-                    <div className="grid grid-cols-3 gap-2 mt-3">
+                    <div className="grid grid-cols-3 gap-2.5 mt-3.5">
                         <button
                             disabled={!isFlipped}
                             onClick={() => handleRateMastery('hard')}
-                            className="py-2.5 px-3 rounded-xl bg-slate-900/90 border border-rose-500/30 hover:border-rose-400 hover:bg-rose-950/30 text-rose-300 font-mono text-xs transition-all active:scale-95 flex items-center justify-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed"
+                            className="py-3 px-3 rounded-2xl border text-xs font-mono font-bold transition-all duration-200 hover:-translate-y-1 hover:shadow-lg hover:shadow-rose-500/20 active:scale-95 flex items-center justify-center gap-1.5 disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+                            style={{
+                                backgroundColor: 'var(--sb-surface)',
+                                borderColor: 'rgba(244, 63, 94, 0.35)',
+                                color: '#f43f5e',
+                            }}
                             title={!isFlipped ? "Flip card to reveal answer before rating" : "Rate Hard"}
                         >
                             <span>🔴 Hard</span>
-                            <kbd className="text-[10px] opacity-60">(1)</kbd>
+                            <kbd className="text-[10px] opacity-70 px-1 py-0.5 rounded bg-rose-500/10">(1)</kbd>
                         </button>
                         <button
                             disabled={!isFlipped}
                             onClick={() => handleRateMastery('good')}
-                            className="py-2.5 px-3 rounded-xl bg-slate-900/90 border border-amber-500/30 hover:border-amber-400 hover:bg-amber-950/30 text-amber-300 font-mono text-xs transition-all active:scale-95 flex items-center justify-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed"
+                            className="py-3 px-3 rounded-2xl border text-xs font-mono font-bold transition-all duration-200 hover:-translate-y-1 hover:shadow-lg hover:shadow-amber-500/20 active:scale-95 flex items-center justify-center gap-1.5 disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+                            style={{
+                                backgroundColor: 'var(--sb-surface)',
+                                borderColor: 'rgba(245, 158, 11, 0.35)',
+                                color: '#f59e0b',
+                            }}
                             title={!isFlipped ? "Flip card to reveal answer before rating" : "Rate Good"}
                         >
                             <span>🟡 Good</span>
-                            <kbd className="text-[10px] opacity-60">(2)</kbd>
+                            <kbd className="text-[10px] opacity-70 px-1 py-0.5 rounded bg-amber-500/10">(2)</kbd>
                         </button>
                         <button
                             disabled={!isFlipped}
                             onClick={() => handleRateMastery('mastered')}
-                            className="py-2.5 px-3 rounded-xl bg-slate-900/90 border border-emerald-500/30 hover:border-emerald-400 hover:bg-emerald-950/30 text-emerald-300 font-mono text-xs transition-all active:scale-95 flex items-center justify-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed"
+                            className="py-3 px-3 rounded-2xl border text-xs font-mono font-bold transition-all duration-200 hover:-translate-y-1 hover:shadow-lg hover:shadow-emerald-500/20 active:scale-95 flex items-center justify-center gap-1.5 disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+                            style={{
+                                backgroundColor: 'var(--sb-surface)',
+                                borderColor: 'rgba(16, 185, 129, 0.35)',
+                                color: '#10b981',
+                            }}
                             title={!isFlipped ? "Flip card to reveal answer before rating" : "Rate Mastered"}
                         >
                             <span>🟢 Mastered</span>
-                            <kbd className="text-[10px] opacity-60">(3)</kbd>
+                            <kbd className="text-[10px] opacity-70 px-1 py-0.5 rounded bg-emerald-500/10">(3)</kbd>
                         </button>
                     </div>
 
                     {/* Navigation Controls */}
-                    <div className="flex items-center justify-between mt-5 px-2">
+                    <div className="flex items-center justify-between mt-6 px-1">
                         <button
                             onClick={prevCard}
-                            className="flex items-center gap-2 px-4 py-2 rounded-xl glass-panel text-slate-300 hover:text-white hover:border-emerald-500/40 font-mono text-xs transition-all active:scale-95"
+                            className="flex items-center gap-2 px-4 py-2.5 rounded-xl border text-xs font-mono font-semibold transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+                            style={{
+                                backgroundColor: 'var(--sb-surface)',
+                                borderColor: 'var(--sb-border)',
+                                color: 'var(--sb-text)',
+                            }}
                         >
                             <ChevronLeft className="w-4 h-4" /> Prev (←)
                         </button>
 
                         {/* Card progress dots */}
-                        <div className="flex gap-1.5 overflow-hidden max-w-[200px]">
+                        <div className="flex gap-1.5 overflow-hidden max-w-[200px] items-center">
                             {cards.map((c, idx) => {
                                 const r = mastery[c.id || idx];
-                                const dotColor = r === 'mastered' ? 'bg-emerald-400' : r === 'hard' ? 'bg-rose-400' : r === 'good' ? 'bg-amber-400' : 'bg-slate-800';
+                                const dotColor = r === 'mastered' ? 'bg-emerald-500' : r === 'hard' ? 'bg-rose-500' : r === 'good' ? 'bg-amber-500' : 'bg-slate-400 dark:bg-slate-600';
                                 return (
                                     <div
                                         key={idx}
-                                        className={`h-1.5 rounded-full transition-all ${
-                                            idx === currentCard ? 'w-6 ' + dotColor : 'w-1.5 ' + dotColor
+                                        className={`h-2 rounded-full transition-all duration-300 ${
+                                            idx === currentCard ? 'w-6 shadow-sm ' + dotColor : 'w-2 opacity-60 ' + dotColor
                                         }`}
                                     />
                                 );
@@ -423,7 +466,12 @@ const Flashcards = () => {
 
                         <button
                             onClick={nextCard}
-                            className="flex items-center gap-2 px-4 py-2 rounded-xl glass-panel text-slate-300 hover:text-white hover:border-emerald-500/40 font-mono text-xs transition-all active:scale-95"
+                            className="flex items-center gap-2 px-4 py-2.5 rounded-xl border text-xs font-mono font-semibold transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+                            style={{
+                                backgroundColor: 'var(--sb-surface)',
+                                borderColor: 'var(--sb-border)',
+                                color: 'var(--sb-text)',
+                            }}
                         >
                             Next (→) <ChevronRight className="w-4 h-4" />
                         </button>

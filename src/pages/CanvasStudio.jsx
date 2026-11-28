@@ -76,6 +76,7 @@ export default function CanvasStudio() {
 
   // Initial load
   useEffect(() => {
+    fetchInitialCanvas();
     fetchMcpConfig();
     return () => {
       requestGenRef.current += 1;
@@ -88,18 +89,20 @@ export default function CanvasStudio() {
   const fetchInitialCanvas = async () => {
     setLoading(true);
     const thisGen = ++requestGenRef.current;
+    const initialTopic = 'Distributed Microservices with Event Sourcing';
     try {
       const data = await apiRequest('/api/canvas/generate', {
         method: 'POST',
         auth: 'optional',
         json: {
-          topic: 'Distributed Microservices with Event Sourcing',
+          topic: initialTopic,
           detail_level: 'standard',
           diagram_type: 'architecture'
         }
       });
       if (thisGen !== requestGenRef.current) return;
       setSelectedNode(null);
+      setTopic(initialTopic);
       setCanvasData(data.canvas);
       setTelemetry({
         execution_time_ms: data.execution_time_ms,
@@ -588,7 +591,7 @@ export default function CanvasStudio() {
           <button
             type="submit"
             disabled={loading}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-lg shadow-emerald-950/40 transition-all disabled:opacity-50"
+            className="sb-cta-btn flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all disabled:opacity-50 cursor-pointer"
           >
             {loading ? <Activity className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
             Generate Diagram

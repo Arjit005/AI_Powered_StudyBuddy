@@ -90,7 +90,7 @@ export default function Features({ reducedMotion = false }) {
                         style={{ color: 'var(--sb-text)' }}
                     >
                         Five ways to{' '}
-                        <span className="font-serif-italic font-normal text-[1.12em]" style={{ color: 'var(--sb-pink)' }}>
+                        <span className="hero-gradient-text font-black">
                             actually
                         </span>{' '}
                         remember it.

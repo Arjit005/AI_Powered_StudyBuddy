@@ -26,7 +26,7 @@ export default function Demo() {
                         style={{ color: 'var(--sb-text)' }}
                     >
                         Go on,{' '}
-                        <span className="font-serif-italic font-normal text-[1.12em]" style={{ color: 'var(--sb-cyan)' }}>
+                        <span className="hero-gradient-text font-black">
                             ask
                         </span>{' '}
                         it something hard.

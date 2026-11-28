@@ -20,9 +20,9 @@ export default function Particles({
         const col = new Float32Array(count * 3);
         const goldenAngle = Math.PI * (3 - Math.sqrt(5));
 
-        const c1 = new THREE.Color(theme === 'light' ? '#8c6221' : '#e2c185');
-        const c2 = new THREE.Color(theme === 'light' ? '#008ca8' : '#00e5ff');
-        const c3 = new THREE.Color(theme === 'light' ? '#059669' : '#ff2e7e');
+        const c1 = new THREE.Color(theme === 'light' ? '#6366f1' : '#818cf8');
+        const c2 = new THREE.Color(theme === 'light' ? '#0284c7' : '#38bdf8');
+        const c3 = new THREE.Color(theme === 'light' ? '#10b981' : '#34d399');
 
         for (let i = 0; i < count; i++) {
             const t = (i + 0.5) / count;

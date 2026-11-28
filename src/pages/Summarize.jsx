@@ -238,15 +238,15 @@ const Summarize = () => {
                     </div>
                 )}
 
-                {/* Main Two-Column Layout */}
+                {/* Main Two-Column Layout with 3D Motion */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
                     {/* Input Panel */}
-                    <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-white/10">
+                    <div className="glass-panel p-6 sm:p-8 rounded-3xl border card-motion-3d">
                         <div className="flex items-center gap-2 mb-4">
-                            <Sparkles className="w-5 h-5 text-emerald-400" />
-                            <h2 className="text-base font-bold text-white">What would you like to summarize?</h2>
+                            <Sparkles className="w-5 h-5 text-indigo-500 animate-pulse" />
+                            <h2 className="text-base font-bold font-display" style={{ color: 'var(--sb-text)' }}>What would you like to summarize?</h2>
                         </div>
-                        <p className="text-xs text-slate-300 mb-4 leading-relaxed">
+                        <p className="text-xs mb-4 leading-relaxed" style={{ color: 'var(--sb-text-secondary)' }}>
                             Paste lecture notes, book excerpts, or type a conceptual question.
                         </p>
 
@@ -255,18 +255,18 @@ const Summarize = () => {
                                 rows="6"
                                 value={topic}
                                 onChange={(e) => setTopic(e.target.value)}
-                                placeholder="e.g. Causes of World War I, How Transformer Attention Works, DNA Replication, Cellular Respiration..."
+                                placeholder="Paste or type a topic, lecture notes, or conceptual question..."
                                 maxLength={1000}
-                                className="w-full p-4 rounded-2xl glass-input text-sm text-white placeholder-slate-500 resize-none font-sans border border-white/15 focus-visible:ring-2 focus-visible:ring-emerald-500/70"
+                                className="w-full p-4 rounded-2xl glass-input text-sm resize-none font-sans border focus-visible:ring-2 focus-visible:ring-indigo-500/70"
                             ></textarea>
-                            <span className="absolute bottom-3 right-3 text-xs font-mono text-slate-400">
+                            <span className="absolute bottom-3 right-3 text-xs font-mono" style={{ color: 'var(--sb-muted)' }}>
                                 {topic.length}/1000
                             </span>
                         </div>
 
                         {/* Quick Prompts */}
                         <div className="mt-4">
-                            <span className="text-xs font-mono text-slate-400 uppercase tracking-wide block mb-2">Example Topics:</span>
+                            <span className="text-xs font-mono uppercase tracking-wide block mb-2" style={{ color: 'var(--sb-muted)' }}>Example Topics:</span>
                             <div className="flex flex-wrap gap-2">
                                 {[
                                     "Quantum Entanglement & Superposition",
@@ -277,7 +277,12 @@ const Summarize = () => {
                                         key={idx}
                                         type="button"
                                         onClick={() => setTopic(t)}
-                                        className="text-xs px-3 py-1.5 rounded-xl bg-slate-900 border border-white/15 text-slate-300 hover:text-white hover:border-emerald-500/40 transition-colors cursor-pointer"
+                                        className="text-xs px-3 py-1.5 rounded-xl border transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer hover:border-indigo-400"
+                                        style={{
+                                            backgroundColor: 'var(--sb-surface-solid)',
+                                            borderColor: 'var(--sb-border)',
+                                            color: 'var(--sb-text)',
+                                        }}
                                     >
                                         {t}
                                     </button>
@@ -288,25 +293,24 @@ const Summarize = () => {
                         <button
                             onClick={handleSummarize}
                             disabled={isLoading || !topic.trim()}
-                            className="mt-6 w-full py-3.5 px-4 rounded-xl font-semibold text-sm bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-slate-950 transition-all shadow-[0_0_25px_rgba(16,185,129,0.3)] disabled:opacity-40 flex items-center justify-center gap-2 cursor-pointer focus-visible:ring-2 focus-visible:ring-emerald-500/70"
+                            className="sb-cta-btn mt-6 w-full py-3.5 px-4 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40"
                         >
                             {isLoading ? (
                                 <>
-                                    <div className="w-4 h-4 border-2 border-slate-950 border-t-transparent rounded-full animate-spin" />
+                                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
                                     <span>Synthesizing Summary...</span>
                                 </>
                             ) : (
                                 <>
                                     <Sparkles className="w-4 h-4" />
                                     <span>Generate Structured Summary</span>
-                                    <ArrowRight className="w-4 h-4" />
                                 </>
                             )}
                         </button>
                     </div>
 
                     {/* Output Panel (FIX-21: clean non-clipped header, FIX-01: MarkdownRenderer) */}
-                    <div className="glass-panel p-6 sm:p-8 rounded-3xl flex flex-col justify-between border border-white/10 relative overflow-hidden">
+                    <div className="glass-panel p-6 sm:p-8 rounded-3xl flex flex-col justify-between border card-motion-3d relative overflow-hidden">
                         <div>
                             <div className="flex justify-between items-center mb-4 pb-3 border-b border-white/10 gap-2">
                                 <div className="flex items-center gap-2 min-w-0 flex-1">

@@ -64,8 +64,9 @@ const Progress = () => {
 
             if (dashResult.status === 'fulfilled') {
                 const data = dashResult.value;
-                if (data && typeof data === 'object' && data.plot_base64) {
-                    setChartImage(`data:image/png;base64,${data.plot_base64}`);
+                const base64 = data && typeof data === 'object' ? (data.plot_base64 || data.chart) : null;
+                if (base64) {
+                    setChartImage(`data:image/png;base64,${base64}`);
                 } else {
                     setChartImage(null);
                 }
@@ -82,7 +83,7 @@ const Progress = () => {
             }
 
             if (hasErrors) {
-                setFetchError('Some analytics data could not be retrieved from the server.');
+                setFetchError('Some analytics modules were temporarily unavailable.');
             }
             setLastUpdated(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
         } catch (err) {
@@ -110,15 +111,16 @@ const Progress = () => {
         }
     }, [resetDialogOpen]);
 
-    const handleConfirmReset = async () => {
-        if (resetConfirmationText.trim().toUpperCase() !== 'RESET') return;
-        setResetDialogOpen(false);
+    const handleResetClick = async () => {
+        if (!window.confirm('Are you sure you want to reset your progress? This action cannot be undone.')) {
+            return;
+        }
         setIsResetting(true);
         resetInProgressRef.current = true;
         const thisResetGen = ++progressRequestGenRef.current;
 
         try {
-            await apiRequest('/api/progress/reset', {
+            await apiRequest('/api/progress', {
                 method: 'DELETE',
                 auth: 'required',
                 responseType: 'none',
@@ -215,47 +217,47 @@ const Progress = () => {
 
                 {/* Metrics Grid (FIX-12: micro-label, value + unit, insight line) */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div className="glass-panel p-6 rounded-3xl relative overflow-hidden border border-white/10">
+                    <div className="glass-panel p-6 rounded-3xl relative overflow-hidden border card-motion-3d">
                         <div className="flex items-center justify-between mb-3">
-                            <span className="text-xs font-mono uppercase tracking-wider text-slate-400 font-bold">Active Streak</span>
-                            <div className="w-10 h-10 bg-emerald-500/10 text-emerald-400 rounded-xl flex items-center justify-center border border-emerald-500/20">
-                                <Flame className="w-5 h-5" />
+                            <span className="text-xs font-mono uppercase tracking-wider font-bold" style={{ color: 'var(--sb-muted)' }}>Active Streak</span>
+                            <div className="w-10 h-10 rounded-xl flex items-center justify-center border" style={{ backgroundColor: 'var(--sb-control)', borderColor: 'var(--sb-border-strong)', color: '#f59e0b' }}>
+                                <Flame className="w-5 h-5 text-amber-500 animate-bounce" />
                             </div>
                         </div>
-                        <div className="text-3xl sm:text-4xl font-extrabold text-white font-mono my-1">
-                            {stats.streak_days} <span className="text-sm font-sans font-normal text-slate-400">days</span>
+                        <div className="text-3xl sm:text-4xl font-extrabold font-mono my-1" style={{ color: 'var(--sb-text)' }}>
+                            {stats.streak_days} <span className="text-sm font-sans font-normal" style={{ color: 'var(--sb-muted)' }}>days</span>
                         </div>
-                        <p className="text-xs text-slate-400 mt-2">
+                        <p className="text-xs mt-2" style={{ color: 'var(--sb-muted)' }}>
                             {stats.streak_days > 0 ? `${stats.streak_days} consecutive days completed` : 'Start a study session to begin your streak'}
                         </p>
                     </div>
 
-                    <div className="glass-panel p-6 rounded-3xl relative overflow-hidden border border-white/10">
+                    <div className="glass-panel p-6 rounded-3xl relative overflow-hidden border card-motion-3d">
                         <div className="flex items-center justify-between mb-3">
-                            <span className="text-xs font-mono uppercase tracking-wider text-slate-400 font-bold">Total Hours Studied</span>
-                            <div className="w-10 h-10 bg-emerald-500/10 text-emerald-400 rounded-xl flex items-center justify-center border border-emerald-500/20">
-                                <Calendar className="w-5 h-5" />
+                            <span className="text-xs font-mono uppercase tracking-wider font-bold" style={{ color: 'var(--sb-muted)' }}>Total Hours Studied</span>
+                            <div className="w-10 h-10 rounded-xl flex items-center justify-center border" style={{ backgroundColor: 'var(--sb-control)', borderColor: 'var(--sb-border-strong)', color: '#6366f1' }}>
+                                <Calendar className="w-5 h-5 text-indigo-500" />
                             </div>
                         </div>
-                        <div className="text-3xl sm:text-4xl font-extrabold text-white font-mono my-1">
-                            {stats.study_hours} <span className="text-sm font-sans font-normal text-slate-400">hours</span>
+                        <div className="text-3xl sm:text-4xl font-extrabold font-mono my-1" style={{ color: 'var(--sb-text)' }}>
+                            {stats.study_hours} <span className="text-sm font-sans font-normal" style={{ color: 'var(--sb-muted)' }}>hours</span>
                         </div>
-                        <p className="text-xs text-slate-400 mt-2">
+                        <p className="text-xs mt-2" style={{ color: 'var(--sb-muted)' }}>
                             {stats.study_hours > 0 ? `Cumulative study time logged across tools` : 'Use the Focus Timer or Chat to log hours'}
                         </p>
                     </div>
 
-                    <div className="glass-panel p-6 rounded-3xl relative overflow-hidden border border-white/10">
+                    <div className="glass-panel p-6 rounded-3xl relative overflow-hidden border card-motion-3d">
                         <div className="flex items-center justify-between mb-3">
-                            <span className="text-xs font-mono uppercase tracking-wider text-slate-400 font-bold">Assessments</span>
-                            <div className="w-10 h-10 bg-emerald-500/10 text-emerald-400 rounded-xl flex items-center justify-center border border-emerald-500/20">
-                                <Award className="w-5 h-5" />
+                            <span className="text-xs font-mono uppercase tracking-wider font-bold" style={{ color: 'var(--sb-muted)' }}>Assessments</span>
+                            <div className="w-10 h-10 rounded-xl flex items-center justify-center border" style={{ backgroundColor: 'var(--sb-control)', borderColor: 'var(--sb-border-strong)', color: '#10b981' }}>
+                                <Award className="w-5 h-5 text-emerald-500" />
                             </div>
                         </div>
-                        <div className="text-3xl sm:text-4xl font-extrabold text-white font-mono my-1">
-                            {stats.quizzes_taken} <span className="text-sm font-sans font-normal text-slate-400">quizzes</span>
+                        <div className="text-3xl sm:text-4xl font-extrabold font-mono my-1" style={{ color: 'var(--sb-text)' }}>
+                            {stats.quizzes_taken} <span className="text-sm font-sans font-normal" style={{ color: 'var(--sb-muted)' }}>quizzes</span>
                         </div>
-                        <p className="text-xs text-slate-400 mt-2">
+                        <p className="text-xs mt-2" style={{ color: 'var(--sb-muted)' }}>
                             {stats.quizzes_taken > 0 ? `${stats.quizzes_taken} quizzes attempted` : 'Generate an interactive quiz to test knowledge'}
                         </p>
                     </div>
@@ -428,10 +430,10 @@ const Progress = () => {
                     <div>
                         <button
                             type="button"
-                            onClick={() => setResetDialogOpen(true)}
+                            onClick={handleResetClick}
                             className="px-4 py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 font-mono text-xs font-bold transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-rose-500/70"
                         >
-                            Reset Data...
+                            Reset Data
                         </button>
                     </div>
                 </div>

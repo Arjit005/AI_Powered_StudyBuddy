@@ -253,17 +253,23 @@ const Voice = () => {
     };
 
     return (
-        <div className="py-12 min-h-screen bg-[#07090E] text-slate-100">
+        <div className="py-12 min-h-screen transition-colors duration-300" style={{ backgroundColor: 'var(--sb-bg)', color: 'var(--sb-text)' }}>
             <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Header */}
                 <div className="text-center mb-10">
-                    <div className="inline-flex items-center justify-center w-16 h-16 rounded-3xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 mb-4 shadow-[0_0_30px_rgba(16,185,129,0.2)]">
-                        <Headphones className="w-8 h-8" />
+                    <div className="inline-flex items-center justify-center w-16 h-16 rounded-3xl border mb-4 shadow-xl float-slow"
+                        style={{
+                            backgroundColor: 'var(--sb-control)',
+                            borderColor: 'var(--sb-border-strong)',
+                            color: 'var(--sb-indigo)',
+                        }}
+                    >
+                        <Headphones className="w-8 h-8 text-indigo-500 animate-pulse" />
                     </div>
-                    <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-3">
+                    <h1 className="text-3xl sm:text-5xl font-extrabold font-display tracking-tight mb-3" style={{ color: 'var(--sb-text)' }}>
                         Voice Study & Recitation Room
                     </h1>
-                    <p className="text-slate-400 text-sm sm:text-base max-w-xl mx-auto">
+                    <p className="text-sm sm:text-base max-w-xl mx-auto leading-relaxed" style={{ color: 'var(--sb-muted)' }}>
                         Speak naturally to discuss concepts, practice oral exam explanations, and listen to Socratic feedback.
                     </p>
                 </div>
